@@ -30,9 +30,9 @@
 | `data.js` | 학습 콘텐츠 전체 (`window.APP_DATA`) — `work/english-tmp/content.json`에서 생성 (`parts[].days[]` 7일 구조, 각 Day에 `quiz` 2문제 포함) |
 | `app.js` | 해시 라우팅(홈/일차 목록/일차 학습), localStorage 학습 기록, 쉐도잉/청크/롤플레이 플레이어, 패턴 퀴즈 즉시 채점·자동 체크 연동 |
 | `manifest.json` | PWA 매니페스트 (앱 이름, 아이콘 192/512/maskable, standalone, `start_url: "./"`) |
-| `sw.js` | 서비스 워커 — 앱 셸 + 오디오 212개 프리캐시(`daily-english-v5`). `Range` 요청은 네트워크로 통과시켜 iOS Safari 미디어 호환. 새 SW가 기존 방문자를 넘겨받으면 페이지를 한 번 새로고침 |
+| `sw.js` | 서비스 워커 — 앱 셸 + 오디오 228개 프리캐시(`daily-english-v6`). `Range` 요청은 네트워크로 통과시켜 iOS Safari 미디어 호환. 새 SW가 기존 방문자를 넘겨받으면 페이지를 한 번 새로고침 |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-16/32/64.png` |
-| `audio/` | `speech` 명령으로 만든 원어민 mp3 **212개** (Day 1 기존 44개 + Day 2~7 신규 168개) |
+| `audio/` | `speech` 명령으로 만든 원어민 mp3 **228개** (기존 212개 + 비즈니스 Day 1·2 동기화용 미니앱 오디오 16개) |
 
 ## 콘텐츠 구성 — 4파트 × 7일 = 28 Day
 
@@ -41,8 +41,9 @@
 | 01 기초 Foundation | 첫 만남, 5분 수다 (10줄·청크 6·RP 2) | 좋아하는 것 묻기 | 하루 일과 말하기 | 장보기·가격 묻기 | 약속 정하기·시간 표현 | 과거 이야기 | 미래 계획·바람 말하기 |
 | 02 일상 Daily Life | 주말 약속 잡기 (10줄·청크 6·RP 2) | 카페에서 주문·취향 말하기 | 식당에서 예약·주문·계산 | 이웃·동료와 가벼운 수다 | 의견·감정 나누기 | 쇼핑·교환·환불 | 약속 변경·사과·괜찮아 |
 | 03 여행 Travel | 호텔 체크인, 그리고 길 묻기 (10줄·청크 6·RP 2) | 공항 체크인·수하물·탑승구 | 입국 심사·공항에서 시내로 | 식당에서 주문·추천·알레르기 | 관광지 입장권·투어 예약 | 길 잃었을 때·도움 요청 | 체크아웃·면세·귀국 |
-| 04 비즈니스 Business | CET·KST 일정 조율과 회의 팔로업 (12줄·청크 6·RP 2) | 프로젝트 킥오프·역할 분담 | 주간 진행 보고 | 일정 지연·리스크 보고 | 견적·예산 협의 | 고객·파트너에게 제안하기 | 피드백·다음 단계 확정 |
+| 04 비즈니스 Business | 마일스톤 일정 변경과 일정 조율 (4줄·청크 6·RP 1) | 지연·블로커 보고와 대안 제시 (4줄·청크 6·RP 1) | 주간 진행 보고 | 일정 지연·리스크 보고 | 견적·예산 협의 | 고객·파트너에게 제안하기 | 피드백·다음 단계 확정 |
 
+- **비즈니스 Day 1·2 (미니앱 `영어 공부 · PO 실무`와 100% 동기화)**: 실전 쉐도잉은 PM–PO 4줄 대화(`shadow-business.mp3`=미니앱 `s1.mp3`, `shadow-business-d2.mp3`=미니앱 `s2.mp3`), 핵심 청크는 미니앱 PO 실무 12선(`p1`~`p12`, Day 1 6개 + Day 2 6개), 롤플레이는 `r1`(일정 조율)·`r2`(회의록·팔로업), 패턴 퀴즈는 각 2문제(빈칸+단어 조립)로 통일했다. 비즈니스 파트 일차 목록·일차 학습 화면에는 **실무 필수 약어 18개**(PO·PM·PMO·CET·CEST·KST·CR·BLUF·ETA·EOD·ASAP·FYI·TBD·API·QA·WIP·OOO·RSVP)를 표시한다.
 - **Day 1**: 기존 콘텐츠·오디오 44개(`shadow-*.mp3`, `chunk-f1~f6·d1~d6·t1~t6·b1~b6.mp3`, `rp-f1/f2·d1/d2·t1/t2·b1/b2`)를 파일 이름 그대로 재사용한다.
 - **Day 2~7 (24일)**: 각 Day마다
   1. 실전 쉐도잉 2인 대화 1개 — 6~8줄(비즈니스는 8줄), `speech --file` + `--speaker 이름=목소리`, 모든 줄에 연음 한글 발음(`ko`) + 한국어 뜻(`mean`)
@@ -72,7 +73,7 @@ python3 work/english-tmp/week1/validate.py
 # 1) data.js 생성 + 없는 오디오만 새로 생성 (이미 있는 mp3는 재사용, --force 로 전체 재생성, --no-audio 는 data.js만)
 python3 work/english-tmp/build.py
 # 2) sw.js 자산 목록·CACHE 버전 갱신 + 누락 검사
-python3 work/english-tmp/finalize.py daily-english-v5   # 내용을 바꿀 때 버전을 올린다
+python3 work/english-tmp/finalize.py daily-english-v6   # 내용을 바꿀 때 버전을 올린다
 # 3) 로컬 검증 (Playwright 390×844, 홈→목록→Day 2→오디오/스크립트/롤플레이/완료 체크)
 LD_LIBRARY_PATH=/workspace/.browserlibs/root/usr/lib/x86_64-linux-gnu python3 work/english-tmp/local_test2.py
 # 4) 배포 (JunghoShim/english-app 저장소 루트)
@@ -82,7 +83,7 @@ rsync -av --delete --exclude .git --exclude README.md /workspace/deliverables/en
 git add -A && git commit -m "…" && git push origin main
 ```
 
-- 파일을 바꿀 때는 `sw.js`의 `CACHE` 값을 올려야(`daily-english-v5` …) 기존 방문자의 캐시가 갱신된다.
+- 파일을 바꿀 때는 `sw.js`의 `CACHE` 값을 올려야(`daily-english-v6` …) 기존 방문자의 캐시가 갱신된다.
 - GitHub Pages 빌드 확인: `gh api repos/JunghoShim/english-app/pages/builds/latest --jq '.status'` → `built`.
 - 이전 주소 `Test1028/english/`는 삭제하지 않고 그대로 둔다(구버전 캐시 v3).
 - `Test1028` 저장소의 다른 경로(`/valuex/`, `/konkuk/`, `/foodbridge/`)는 건드리지 않는다.

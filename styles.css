@@ -1781,3 +1781,46 @@ a.brand { text-decoration: none; color: inherit; }
   .day-status { font-size: 10px; padding: 3px 7px; }
   .pager-btn { font-size: 12.5px; }
 }
+
+/* ---------- 실무 필수 약어 사전 ---------- */
+.acr-section { display: flex; flex-direction: column; gap: 10px; }
+.acr-lead { margin: 0 2px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.acr-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 640px) {
+  .acr-grid { grid-template-columns: 1fr 1fr; }
+}
+.acr-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.acr-abbr {
+  flex: none;
+  min-width: 54px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgb(var(--accent-rgb) / 0.13);
+  color: rgb(var(--accent-rgb));
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.25;
+}
+.acr-body { min-width: 0; flex: 1; }
+.acr-full {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.acr-full span { margin-left: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.acr-desc { margin: 3px 0 0; font-size: 12.5px; color: var(--text-2); line-height: 1.55; }
+.chunk-pron { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--pron); line-height: 1.45; }

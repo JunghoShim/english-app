@@ -277,6 +277,29 @@
       '</section>' +
       '<div class="sec-head"><span class="sec-icon">' + IC.list + '</span><div class="sec-titles"><span class="sec-kicker">WEEK 1 · DAY 1–7</span><h3>1주차 일차 목록</h3></div><span class="sec-count">' + done + '/' + total + ' 완료</span></div>' +
       '<ol class="day-list">' + cards + '</ol>' +
+      acronymsHtml(p) +
+      '</section>';
+  }
+
+  function acronymsHtml(p) {
+    if (!p || !p.acronyms || !p.acronyms.length) return '';
+    var items = p.acronyms.map(function (a) {
+      return '<li class="acr-card">' +
+        '<span class="acr-abbr">' + esc(a.abbr) + '</span>' +
+        '<div class="acr-body">' +
+          '<p class="acr-full">' + esc(a.full) + ' <span>' + esc(a.ko) + '</span></p>' +
+          '<p class="acr-desc">' + esc(a.desc) + '</p>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+    return '<section class="acr-section" data-acr="' + esc(p.id) + '">' +
+      '<div class="sec-head">' +
+        '<span class="sec-icon">' + IC.book + '</span>' +
+        '<div class="sec-titles"><span class="sec-kicker">MUST-KNOW ACRONYMS</span><h3>실무 필수 약어</h3></div>' +
+        '<span class="sec-count">' + p.acronyms.length + '개</span>' +
+      '</div>' +
+      '<p class="acr-lead">미팅·메일에서 매일 나오는 실무 약어를 괄호 안 풀이와 함께 정리했어요. 모르는 약어가 나오면 여기서 바로 확인하세요.</p>' +
+      '<ul class="acr-grid">' + items + '</ul>' +
       '</section>';
   }
 
@@ -353,7 +376,8 @@
       return '<article class="chunk-card" data-chunk="' + c.id + '">' +
         '<div class="chunk-top">' +
           '<div><span class="chunk-label">CHUNK ' + pad2(i + 1) + '</span>' +
-          '<h4 class="chunk-title">' + esc(c.chunk) + '<span>' + esc(c.chunkKo) + '</span></h4></div>' +
+          '<h4 class="chunk-title">' + esc(c.chunk) + '<span>' + esc(c.chunkKo) + '</span></h4>' +
+          (c.chunkPron ? '<div class="chunk-pron">[' + esc(c.chunkPron) + ']</div>' : '') + '</div>' +
           '<button type="button" class="memo-btn js-memo" data-chunk="' + c.id + '" aria-pressed="false" aria-label="' + esc(c.chunk) + ' 암기 체크">' +
             '<span class="ic-check-off">' + IC.check + '</span><span class="ic-check-on">' + IC.check + '</span><span class="memo-label">암기</span>' +
           '</button>' +
@@ -766,7 +790,7 @@
         '<p class="hero-tag">' + esc(day.keywords) + '</p>' +
         '<div class="day-hero-badges"><span class="day-badge js-day-status">학습 전</span><span class="day-badge ghost">' + esc(day.shadow.title) + '</span></div>' +
       '</section>' +
-      quotaHtml(day) + shadowHtml(p, day) + chunksHtml(p, day) + rpHtml(p, day) + quizHtml(p, day) +
+      quotaHtml(day) + acronymsHtml(p) + shadowHtml(p, day) + chunksHtml(p, day) + rpHtml(p, day) + quizHtml(p, day) +
       '<div class="day-foot-nav">' + prev + '<a class="pager-btn center" href="#/' + p.id + '">1주차 목록</a>' + next + '</div>' +
       '</section>';
   }

@@ -1,7 +1,7 @@
 /* 데일리 실전 영어 — Service Worker
    앱 셸(HTML/CSS/JS/아이콘)과 오디오 mp3를 캐시해서
    두 번째 방문부터는 오프라인에서도 열리고 재생할 수 있게 한다. */
-var CACHE = 'daily-english-v5';
+var CACHE = 'daily-english-v6';
 var ASSETS = [
   "./index.html",
   "./styles.css",
@@ -199,6 +199,22 @@ var ASSETS = [
   "./audio/rp-t1-q.mp3",
   "./audio/rp-t2-a.mp3",
   "./audio/rp-t2-q.mp3",
+  "./audio/p1.mp3",
+  "./audio/p2.mp3",
+  "./audio/p3.mp3",
+  "./audio/p4.mp3",
+  "./audio/p5.mp3",
+  "./audio/p6.mp3",
+  "./audio/p7.mp3",
+  "./audio/p8.mp3",
+  "./audio/p9.mp3",
+  "./audio/p10.mp3",
+  "./audio/p11.mp3",
+  "./audio/p12.mp3",
+  "./audio/r1_q.mp3",
+  "./audio/r1_a.mp3",
+  "./audio/r2_q.mp3",
+  "./audio/r2_a.mp3",
   "./audio/shadow-business-d2.mp3",
   "./audio/shadow-business-d3.mp3",
   "./audio/shadow-business-d4.mp3",

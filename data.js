@@ -3662,203 +3662,148 @@ window.APP_DATA = {
    "days": [
     {
      "day": 1,
-     "title": "CET·KST 일정 조율과 회의 팔로업",
-     "keywords": "타임존(CET·KST) · 안건 · BLUF 보고 · 회의록",
+     "title": "마일스톤 일정 변경과 일정 조율",
+     "keywords": "일정 변경 · CET·KST · 회의록 · 액션 아이템",
      "quota": [
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 6개 예문 소리 내어 읽기",
-      "롤플레이 2개에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — CET·KST 일정 조율 표현"
+      "롤플레이 1개에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — push back · reschedule"
      ],
      "shadow": {
       "id": "shadow-business",
-      "title": "CET·KST 일정 조율과 회의 팔로업",
-      "subtitle": "베를린-서울 동료의 통화 — 타임존 · 안건 · BLUF 보고 · 회의록",
+      "title": "마일스톤 일정 변경",
+      "subtitle": "PM–PO 통화 — 브뤼셀 고객사 마일스톤 리뷰 일정 변경",
       "audio": "audio/shadow-business.mp3",
       "speakers": [
        {
-        "name": "Claire",
-        "voice": "Aoede",
-        "desc": "여성 · 밝고 가벼운 목소리"
+        "name": "PM",
+        "voice": "프로젝트 매니저"
        },
        {
-        "name": "Ben",
-        "voice": "Achird",
-        "desc": "남성 · 친근한 목소리"
+        "name": "PO",
+        "voice": "프로젝트 오피서 · 정호"
        }
       ],
       "lines": [
        {
-        "spk": "Claire",
-        "en": "Hi Ben, do you have a minute to align on the Q1 launch?",
-        "ko": "하이 벤, 두 유 해버 미닛 투 어라인 온 더 큐원 론치?",
-        "mean": "안녕 벤, Q1 런치 건으로 잠깐 얘기할 시간 있어요?"
+        "spk": "PM",
+        "en": "Morning Jungho. Quick heads-up, the Brussels client wants to move the milestone review to Thursday.",
+        "ko": "모닝 정호. 퀵 헤즈업, 더 브러셀즈 클라이언트 원츠 투 무브 더 마일스톤 리뷰 투 써스데이.",
+        "mean": "좋은 아침이에요 정호님. 미리 말씀드리면, 브뤼셀 고객사가 마일스톤 리뷰를 목요일로 옮기고 싶어 해요."
        },
        {
-        "spk": "Ben",
-        "en": "Sure, Claire. Just to confirm, CET is eight hours behind KST, right?",
-        "ko": "슈어, 클레어. 저스트 투 컌펌, 씨이티 이즈 에이트 아워즈 비하인드 케이에스티, 라이트?",
-        "mean": "그럼요, 클레어. 확인차 말씀드리면, CET가 KST보다 8시간 느린 거 맞죠?"
+        "spk": "PO",
+        "en": "Got it. Let me check with the dev team first, and I'll confirm the new slot by noon.",
+        "ko": "가릿. 렛미 첵 윋 더 데브 팀 펄스트, 앤 아일 컨펌 더 뉴 슬랏 바이 눈.",
+        "mean": "알겠습니다. 개발팀에 먼저 확인해 보고, 정오까지 새 일정 확정해서 알려드릴게요."
        },
        {
-        "spk": "Claire",
-        "en": "That's right. So 10 a.m. my time is 6 p.m. your time. Is that too late for you?",
-        "ko": "댓츠 라이트. 쏘 텐 에이엠 마이 타임 이즈 식스 피엠 유어 타임. 이즈 댓 투 레이트 펄 유?",
-        "mean": "맞아요. 그래서 제 시간 오전 10시가 거기는 오후 6시예요. 너무 늦지 않아요?"
+        "spk": "PM",
+        "en": "Thanks. Just flag early if anything looks tight on their side.",
+        "ko": "땡스. 저스트 플래그 얼리 이프 애니띵 룩스 타이트 온 댈 사이드.",
+        "mean": "고마워요. 개발팀 쪽에서 뭔가 빠듯해 보이면 미리 알려 주세요."
        },
        {
-        "spk": "Ben",
-        "en": "Six would be fine on Tuesday, but I have a call at six thirty. Could we push it to seven?",
-        "ko": "식스 우드 비 파인 온 튜즈데이, 벗 아이 해버 콜 앳 식스 써리. 쿠드 위 푸싯 투 세븐?",
-        "mean": "화요일 6시면 괜찮은데, 6시 반에 통화가 있어요. 7시로 미룰 수 있을까요?"
-       },
-       {
-        "spk": "Claire",
-        "en": "Seven your time works for me. That's 11 a.m. here. Let's do it.",
-        "ko": "세븐 유어 타임 웍스 펄 미. 댓츠 일레븐 에이엠 히어. 레츠 두 잇.",
-        "mean": "거기 7시면 저도 괜찮아요. 여기는 오전 11시네요. 그렇게 하죠."
-       },
-       {
-        "spk": "Ben",
-        "en": "Great. I'll send a calendar invite with the agenda. Please review the draft before then.",
-        "ko": "그레잇. 아일 센더 캘린더 인바이트 위드 디 어젠다. 플리즈 리뷰 더 드래프트 비포 덴.",
-        "mean": "좋아요. 안건을 넣어 캘린더 초대를 보낼게요. 그 전에 초안을 검토해 주세요."
-       },
-       {
-        "spk": "Claire",
-        "en": "Will do. What's the main goal of the meeting? Just to align on the timeline?",
-        "ko": "윌 두. 왓츠 더 메인 고럴브 더 미팅? 저스트 투 어라인 온 더 타임라인?",
-        "mean": "그럴게요. 회의의 핵심 목표가 뭐예요? 일정만 맞추는 건가요?"
-       },
-       {
-        "spk": "Ben",
-        "en": "Yes. I'll give a quick update first. Bottom line, we're on track for the March launch. Then I'd like to agree on the next steps and owners.",
-        "ko": "예스. 아일 기버 퀵 업데이트 펄스트. 바텀 라인, 위어 온 트랙 펄 더 마치 론치. 덴 아드 라이크 투 어그리 온 더 넥스트 스텝스 앤 오너스.",
-        "mean": "네. 먼저 짧게 현황을 공유할게요. 결론부터 말하면 3월 출시는 순조로워요. 그다음 다음 단계와 담당자를 정하고 싶어요."
-       },
-       {
-        "spk": "Claire",
-        "en": "Sounds good. If the budget isn't approved by Friday, should we have a backup plan?",
-        "ko": "사운즈 굿. 이프 더 버짓 이즌트 어프루브드 바이 프라이데이, 슈드 위 해버 백업 플랜?",
-        "mean": "좋아요. 금요일까지 예산이 승인되지 않으면, 예비 계획도 세워 둬야 할까요?"
-       },
-       {
-        "spk": "Ben",
-        "en": "Good point. Let's include Plan B in the deck so we have an alternative ready.",
-        "ko": "굿 포인트. 레츠 인클루드 플랜 비 인 더 덱 쏘 위 해버 얼터너티브 레디.",
-        "mean": "좋은 지적이에요. 대안을 준비해 둘 수 있게 발표 자료에 플랜 B도 넣죠."
-       },
-       {
-        "spk": "Claire",
-        "en": "Perfect. Can you send me the minutes after the meeting?",
-        "ko": "퍼펙트. 캔 유 센미 더 미닛츠 애프터 더 미팅?",
-        "mean": "좋아요. 회의 후에 회의록 보내 줄 수 있어요?"
-       },
-       {
-        "spk": "Ben",
-        "en": "Of course. I'll summarize the decisions and action items within an hour.",
-        "ko": "오브 코스. 아일 썸머라이즈 더 디시전스 앤 액션 아이템스 위씬 언 아워.",
-        "mean": "당연하죠. 한 시간 안에 결정 사항과 실행 항목을 요약해서 보낼게요."
+        "spk": "PO",
+        "en": "Will do. Everything else is on track, so I'll keep you posted.",
+        "ko": "윌 두. 에브리띵 엘스 이즈 온 트랙, 쏘 아일 키뷰 포스티드.",
+        "mean": "그러겠습니다. 나머지는 다 일정대로 가고 있으니, 계속 상황 공유드릴게요."
        }
       ]
      },
      "chunks": [
       {
-       "id": "b1",
-       "chunk": "Just to confirm, ~",
-       "chunkKo": "확인차 말씀드리면, ~",
-       "example": "Just to confirm, CET is eight hours behind KST, right?",
-       "exampleKo": "저스트 투 컌펌, 씨이티 이즈 에이트 아워즈 비하인드 케이에스티, 라이트?",
-       "exampleMean": "확인차 말씀드리면, CET가 KST보다 8시간 느린 거 맞죠?",
-       "tip": "CET(중부유럽시간)는 겨울 기준 KST보다 8시간 느려요. 회의 전 시간 확인은 필수!",
-       "audio": "audio/chunk-b1.mp3"
+       "id": "p1",
+       "cat": "schedule",
+       "chunk": "push (something) back by 30 minutes",
+       "chunkPron": "푸쉬 썸띵 백 바이 써리 미닛츠",
+       "chunkKo": "일정을 30분 뒤로 미루다",
+       "example": "Can we push the client call back by 30 minutes?",
+       "exampleKo": "캔 위 푸쉬 더 클라이언트 콜 백 바이 써리 미닛츠?",
+       "exampleMean": "고객사 통화를 30분 뒤로 미룰 수 있을까요?",
+       "tip": "push + 대상 + back by + 시간. 일정을 뒤로 밀 때 가장 많이 쓰는 표현이에요. 전치사 by를 꼭 붙여요.",
+       "audio": "audio/p1.mp3"
       },
       {
-       "id": "b2",
-       "chunk": "Could we push it to ~?",
-       "chunkKo": "~로 미룰 수 있을까요?",
-       "example": "Could we push it to three p.m. KST?",
-       "exampleKo": "쿠드 위 푸싯 투 쓰리 피엠 케이에스티?",
-       "exampleMean": "한국 시간 오후 3시로 미룰 수 있을까요?",
-       "tip": "push it to + 시간. 일정을 조율할 때 부드럽게 대안을 요청해요.",
-       "audio": "audio/chunk-b2.mp3"
+       "id": "p2",
+       "cat": "schedule",
+       "chunk": "reschedule it to ~",
+       "chunkPron": "리스케줄 잇 투 ~ (리스케줄릿 투)",
+       "chunkKo": "~로 일정을 다시 잡다",
+       "example": "We need to reschedule it to 3 PM tomorrow.",
+       "exampleKo": "위 니드 투 리스케줄릿 투 쓰리 피엠 투마로우.",
+       "exampleMean": "내일 오후 3시로 일정을 다시 잡아야 해요.",
+       "tip": "reschedule + it + to + 새 시간. 연음으로 '리스케줄릿 투'처럼 들려요.",
+       "audio": "audio/p2.mp3"
       },
       {
-       "id": "b3",
-       "chunk": "I'll send a calendar invite.",
-       "chunkKo": "캘린더 초대를 보낼게요.",
-       "example": "I'll send a calendar invite with the agenda by noon.",
-       "exampleKo": "아일 센더 캘린더 인바이트 위드 디 어젠다 바이 눈.",
-       "exampleMean": "정오까지 안건을 담아 캘린더 초대를 보낼게요.",
-       "tip": "약속이 정해지면 바로 '누가 · 무엇을 · 언제까지'를 말해요.",
-       "audio": "audio/chunk-b3.mp3"
+       "id": "p3",
+       "cat": "schedule",
+       "chunk": "Does that work for you?",
+       "chunkPron": "더즈 댓 워크 포 유? (더잿 워크 포유?)",
+       "chunkKo": "그 시간 괜찮으신가요?",
+       "example": "Let's meet at 2 PM CET. Does that work for you?",
+       "exampleKo": "렛츠 미랫 투 피엠 씨이티. 더잿 워크 포유?",
+       "exampleMean": "중부유럽시간 오후 2시에 뵙죠. 그 시간 괜찮으신가요?",
+       "tip": "시간을 제안한 뒤 'Does that work for you?'로 상대의 확인을 받아요. work for + 사람.",
+       "audio": "audio/p3.mp3"
       },
       {
-       "id": "b4",
-       "chunk": "Bottom line, ~",
-       "chunkKo": "결론부터 말하면, ~",
-       "example": "Bottom line, we're on track for the March launch.",
-       "exampleKo": "바텀 라인, 위어 온 트랙 펄 더 마치 론치.",
-       "exampleMean": "결론부터 말하면, 3월 출시는 순조롭습니다.",
-       "tip": "BLUF(Bottom Line Up Front) — 보고의 첫 문장은 항상 결론이에요.",
-       "audio": "audio/chunk-b4.mp3"
+       "id": "p4",
+       "cat": "schedule",
+       "chunk": "by + 마감 시간 (until 아님)",
+       "chunkPron": "바이 + 마감 시간",
+       "chunkKo": "~까지 (제출·완료 기한)",
+       "example": "I'll send you the updated file by 3 PM today.",
+       "exampleKo": "아일 센쥬 디 업데이티드 파일 바이 쓰리 피엠 투데이.",
+       "exampleMean": "오늘 오후 3시까지 수정된 파일을 보내드릴게요.",
+       "tip": "완료·제출 기한은 by, 계속 이어지는 동작은 until이에요. 'by 3 PM' = 늦어도 3시까지.",
+       "audio": "audio/p4.mp3"
       },
       {
-       "id": "b5",
-       "chunk": "I'll follow up with ~ by ~",
-       "chunkKo": "~까지 ~에게 팔로업할게요",
-       "example": "I'll follow up with the vendor by Friday.",
-       "exampleKo": "아일 팔로 업 위드 더 벤더 바이 프라이데이.",
-       "exampleMean": "금요일까지 업체에 팔로업할게요.",
-       "tip": "follow up with + 사람 + by + 마감시간. 다음 액션을 분명하게!",
-       "audio": "audio/chunk-b5.mp3"
+       "id": "p5",
+       "cat": "meeting",
+       "chunk": "meeting notes / minutes",
+       "chunkPron": "미링 노츠 / 미닛츠",
+       "chunkKo": "회의록",
+       "example": "I'll share the meeting notes right after the call.",
+       "exampleKo": "아일 쉐어 더 미링 노츠 라잇 애프터 더 콜.",
+       "exampleMean": "통화 끝나자마자 회의록 바로 공유드릴게요.",
+       "tip": "회의록은 meeting notes 또는 minutes. 통화 직후 바로 공유하는 게 일잘러의 기본이에요.",
+       "audio": "audio/p5.mp3"
       },
       {
-       "id": "b6",
-       "chunk": "If ~, we could ~ instead.",
-       "chunkKo": "~라면, 대신 ~할 수 있어요",
-       "example": "If the budget isn't approved, we could use Plan B instead.",
-       "exampleKo": "이프 더 버짓 이즌트 어프루브드, 위 쿠드 유즈 플랜 비 인스테드.",
-       "exampleMean": "예산이 승인되지 않으면, 대신 플랜 B를 쓸 수 있어요.",
-       "tip": "리스크를 말한 뒤 대안을 붙이면 보고가 훨씬 단단해져요.",
-       "audio": "audio/chunk-b6.mp3"
+       "id": "p6",
+       "cat": "meeting",
+       "chunk": "action items",
+       "chunkPron": "액션 아이럼즈",
+       "chunkKo": "회의 후 각자 실행할 할 일",
+       "example": "Let's quickly review today's action items.",
+       "exampleKo": "렛츠 퀴클리 리뷰 투데이즈 액션 아이럼즈.",
+       "exampleMean": "오늘 회의에서 나온 할 일들 빠르게 점검하죠.",
+       "tip": "action items는 '누가 무엇을 언제까지'까지 정리한 실행 항목이에요. 회의록에 꼭 포함!",
+       "audio": "audio/p6.mp3"
       }
      ],
      "roleplays": [
       {
-       "id": "rp-b1",
-       "situation": "해외 파트너와 미팅 일정 조율 (CET ↔ KST)",
-       "q": "Tuesday at 10 a.m. CET works for us. Does that work for you?",
-       "qKo": "튜즈데이 앳 텐 에이엠 씨이티 웍스 펄 어스. 더즈 댓 웍 펄 유?",
-       "qMean": "화요일 CET 오전 10시면 저희는 괜찮습니다. 괜찮으신가요?",
-       "qAudio": "audio/rp-b1-q.mp3",
-       "a": "Tuesday 10 a.m. CET is 6 p.m. KST, which is a bit tight for me. Could we move it to 11 a.m. CET, which is 7 p.m. KST? If that doesn't work, I'll share my update by email before the meeting.",
-       "aKo": "튜즈데이 텐 에이엠 씨이티 이즈 식스 피엠 케이에스티, 위치 이즈 어 빗 타이트 펄 미. 쿠드 위 무빗 투 일레븐 에이엠 씨이티, 위치 이즈 세븐 피엠 케이에스티? 이프 댓 더즌트 웍, 아일 셰어 마이 업데이트 바이 이메일 비포 더 미팅.",
-       "aMean": "화요일 CET 오전 10시는 KST 오후 6시라 저한테는 좀 빠듯해요. CET 오전 11시, 즉 KST 오후 7시로 옮길 수 있을까요? 안 되면 회의 전에 제 업데이트를 이메일로 공유할게요.",
-       "aAudio": "audio/rp-b1-a.mp3",
-       "tip": "거절만 하지 말고 시간 변환과 대안까지 붙이는 게 일잘러의 화법! 'CET는 KST보다 8시간 느리다'(겨울 기준)를 기억해 두세요.",
+       "id": "r1",
+       "day": 1,
+       "situation": "오늘 고객사 콜 일정 조율 (CET ↔ KST)",
+       "q": "Hey Jungho, good morning! Quick question — are we still good for the 2 PM CET client call today, or do we need to reschedule it?",
+       "qKo": "헤이 정호, 굿 모닝! 퀵 퀘스천 — 아 위 스틸 굿 포 더 투 피엠 씨이티 클라이언트 콜 투데이, 오어 두 위 니드 투 리스케줄릿?",
+       "qMean": "정호님 좋은 아침이에요! 잠깐만요 — 오늘 오후 2시(CET) 고객사 통화 예정대로 진행하나요, 아니면 일정을 다시 잡아야 할까요?",
+       "qAudio": "audio/r1_q.mp3",
+       "a": "Yes, we're all set for the 2 PM CET call, deck and link are ready. / We need to move it to 3 PM CET due to an urgent issue. I've checked the team's calendar, so does 3 PM CET work for you?",
+       "aKo": "예스, 위어롤 셋 포 더 투 피엠 씨이티 콜, 덱 앤 링크 아 레디. / 위 니드 투 무빗 투 쓰리 피엠 씨이티 듀 투 언 어전트 이슈. 아이브 첵트 더 팀즈 캘린더, 소 더즈 쓰리 피엠 씨이티 워크 포 유?",
+       "aMean": "네, 2시(CET) 통화 준비 다 됐습니다(자료와 링크 완료). / 급한 이슈가 생겨 3시(CET)로 옮겨야 합니다. 팀 캘린더는 이미 확인해 뒀는데, 3시(CET) 괜찮으실까요?",
+       "aAudio": "audio/r1_a.mp3",
+       "tip": "일정 조율은 '가능/불가 결론 → 새 시간 제안 → 확인 질문' 순서로. CET와 KST를 함께 적어 주면(겨울 기준 CET = KST − 8시간) 오해가 없어요.",
        "formula": [
-        "결론 먼저 — 'a bit tight for me' + 10 a.m. CET = 6 p.m. KST",
-        "다음 액션·마감 — 'Could we move it to 11 a.m. CET (7 p.m. KST)?'",
-        "대안 제시 — 'If that doesn't work, I'll share my update by email.'"
-       ]
-      },
-      {
-       "id": "rp-b2",
-       "situation": "진행 보고 & 팔로업 (팀장에게)",
-       "q": "Where are we on the launch?",
-       "qKo": "웨어 아 위 온 더 론치?",
-       "qMean": "출시는 어디까지 진행됐나요?",
-       "qAudio": "audio/rp-b2-q.mp3",
-       "a": "Bottom line, we're on track for the March launch. I'll send the revised timeline by Wednesday, and the design review is set for Thursday. If the budget slips, we can launch the core features first and add the rest in April.",
-       "aKo": "바텀 라인, 위어 온 트랙 펄 더 마치 론치. 아일 센더 더 리바이즈드 타임라인 바이 웬즈데이, 앤 더 디자인 리뷰 이즈 셋 펄 써스데이. 이프 더 버짓 슬립스, 위 캔 론치 더 코어 피처스 펄스트 앤 애드 더 레스트 인 에이프럴.",
-       "aMean": "결론부터 말하면, 3월 출시는 순조롭습니다. 수정된 일정표는 수요일까지 보내고, 디자인 리뷰는 목요일로 잡혀 있습니다. 예산이 늦어지면 핵심 기능을 먼저 출시하고 나머지는 4월에 추가할 수 있습니다.",
-       "aAudio": "audio/rp-b2-a.mp3",
-       "tip": "일잘러는 보고를 '결론 → 다음 액션·마감 → 대안' 순서로 말해요. 리스크를 먼저 꺼내고 대안을 붙이면 신뢰가 올라가요.",
-       "formula": [
-        "결론 먼저(BLUF) — 'Bottom line, we're on track for the March launch.'",
-        "다음 액션·마감 — 'I'll send the revised timeline by Wednesday.'",
-        "대안 제시 — 'If the budget slips, we can launch the core features first.'"
+        "결론 먼저(BLUF) — 'Yes, we're all set for the 2 PM CET call.' / 'We need to move it to 3 PM CET due to an urgent issue.'",
+        "다음 액션·확인 — 'I've checked the team's calendar, so does 3 PM CET work for you?'",
+        "대안·근거 — 'deck and link are ready'로 준비 완료를 알리고, CET 시각을 함께 병기"
        ]
       }
      ],
@@ -3866,172 +3811,180 @@ window.APP_DATA = {
       {
        "id": "qz-b-d1-1",
        "type": "blank",
-       "prompt": "‘확인차 말씀드리면, CET가 KST보다 8시간 느린 거 맞죠?’ — 빈칸에 알맞은 말을 고르세요.",
-       "sentence": "Just to ___, CET is eight hours behind KST, right?",
+       "prompt": "‘고객사 통화를 30분 뒤로 미룰 수 있을까요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Can we ___ the client call back by 30 minutes?",
        "options": [
-        "agree",
-        "decide",
-        "confirm",
-        "finish"
+        "push",
+        "take",
+        "bring",
+        "hold"
        ],
-       "answer": "confirm",
-       "explain": "Just to confirm, ~ ‘확인차 말씀드리면, ~’. 상대와 알고 있는 내용을 한 번 더 확인할 때 쓰는 정중한 도입부예요. decide(결정하다)·agree(동의하다)·finish(끝내다)는 이 상황에 맞지 않아요."
+       "answer": "push",
+       "explain": "push (something) back by ~ ‘~을 ~ 뒤로 미루다’. 일정을 뒤로 밀 때는 push + 대상 + back을 써요. take·bring·hold는 뒤에 back이 와도 ‘미루다’라는 뜻이 되지 않아요."
       },
       {
        "id": "qz-b-d1-2",
        "type": "order",
-       "prompt": "‘한국 시간 오후 3시로 미룰 수 있을까요?’가 되도록 단어를 순서대로 누르세요.",
+       "prompt": "‘내일 오후 3시로 일정을 다시 잡아야 해요.’가 되도록 단어를 순서대로 누르세요.",
        "words": [
-        "Could",
-        "we",
-        "push",
+        "We",
+        "need",
+        "to",
+        "reschedule",
         "it",
         "to",
-        "three",
-        "p.m.",
-        "KST?"
+        "3",
+        "PM",
+        "tomorrow."
        ],
-       "explain": "Could we push it to ~? ‘~로 미룰 수 있을까요?’. push(~를 미루다) + it + to(시간). Could we 뒤에는 동사원형 push가 와요. 오후 3시 = three p.m."
+       "explain": "We need to reschedule it to ~. ‘~로 일정을 다시 잡아야 해요’. reschedule + it + to + 새 시간 순서예요. 3 PM tomorrow = 내일 오후 3시."
       }
      ]
     },
     {
      "day": 2,
-     "title": "프로젝트 킥오프·역할 분담",
-     "keywords": "킥오프 · 역할 분담 · CET/KST 마감 (own · by · backup)",
+     "title": "지연·블로커 보고와 대안 제시",
+     "keywords": "블로커 · 워크어라운드 · ETA · 회의록 팔로업",
      "quota": [
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
-      "핵심 청크 4개 예문 소리 내어 읽기",
-      "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — My team can own ~ by ~"
+      "핵심 청크 6개 예문 소리 내어 읽기",
+      "롤플레이 1개에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — on track · follow up"
      ],
      "shadow": {
       "id": "shadow-business-d2",
-      "title": "킥오프 통화: 일정과 담당자 정하기",
-      "subtitle": "베를린-서울 킥오프 — 담당·마감(CET↔KST) · API 초안 · 목 데이터 백업",
+      "title": "지연·블로커 보고 및 대안 제시",
+      "subtitle": "PM–PO 통화 — API 블로커와 워크어라운드·ETA 보고",
       "audio": "audio/shadow-business-d2.mp3",
       "speakers": [
        {
-        "name": "Claire",
-        "voice": "Aoede",
-        "desc": "여성 · 밝고 가벼운 목소리"
+        "name": "PM",
+        "voice": "프로젝트 매니저"
        },
        {
-        "name": "Ben",
-        "voice": "Achird",
-        "desc": "남성 · 친근한 목소리"
+        "name": "PO",
+        "voice": "프로젝트 오피서 · 정호"
        }
       ],
       "lines": [
        {
-        "spk": "Claire",
-        "en": "Hi Ben, thanks for joining the kickoff. Let's start with the timeline.",
-        "ko": "하이 벤, 땡스 펄 조이닝 더 킥오프. 레츠 스타트 위드 더 타임라인.",
-        "mean": "안녕 벤, 킥오프에 와 줘서 고마워요. 일정부터 시작하죠."
+        "spk": "PM",
+        "en": "Hi Jungho. Are we still on track for the Brussels client demo on Friday at 3 PM CET?",
+        "ko": "하이 정호. 아 위 스틸 온 트랙 포 더 브러셀즈 클라이언트 데모 온 프라이데이 앳 쓰리 피엠 씨이티?",
+        "mean": "안녕하세요 정호님. 금요일 오후 3시(CET · 중부유럽 표준시) 브뤼셀 고객사 데모, 아직 일정대로 진행되고 있나요?"
        },
        {
-        "spk": "Ben",
-        "en": "Sounds good. Bottom line, we have six weeks before the beta launch.",
-        "ko": "사운즈 굿. 바텀 라인, 위 해브 식스 위크스 비포 더 베타 론치.",
-        "mean": "좋아요. 결론부터 말하면 베타 출시까지 6주 남았어요."
+        "spk": "PO",
+        "en": "Heads-up, we hit a minor blocker on the API integration, so it might slip by one day.",
+        "ko": "헤즈업, 위 히러 마이너 블라커 온 디 에이피아이 인테그레이션, 소 잇 마잇 슬립 바이 원 데이.",
+        "mean": "미리 말씀드리면, API(응용프로그램 연동) 작업에서 작은 장애물(블로커)이 생겨서 하루 정도 밀릴 수도 있어요."
        },
        {
-        "spk": "Claire",
-        "en": "Right. My team can own the design by Friday 4 p.m. CET. That's midnight KST.",
-        "ko": "라잇. 마이 팀 캔 온 더 디자인 바이 프라이데이 포 피엠 씨이티. 댓츠 미드나잇 케이에스티.",
-        "mean": "맞아요. 우리 팀이 디자인을 금요일 CET 오후 4시, 즉 KST 자정까지 맡을 수 있어요."
+        "spk": "PM",
+        "en": "Okay, what's our workaround so we don't miss the client window?",
+        "ko": "오케이, 왓츠 아워 워크어라운드 소 위 돈트 미스 더 클라이언트 윈도우?",
+        "mean": "알겠어요. 고객사 데모 시간대를 놓치지 않으려면 우회 대안(워크어라운드)이 뭐가 있을까요?"
        },
        {
-        "spk": "Ben",
-        "en": "That's a bit late for my developers in Seoul. Could you make it noon CET?",
-        "ko": "댓츠 어 빗 레이트 펄 마이 디벨로퍼스 인 서울. 쿠쥬 메이킷 눈 씨이티?",
-        "mean": "서울 개발팀에는 좀 늦은 시간이에요. CET 정오로 당길 수 있을까요?"
-       },
-       {
-        "spk": "Claire",
-        "en": "Noon CET is 8 p.m. KST, so yes, that works.",
-        "ko": "눈 씨이티 이즈 에잇 피엠 케이에스티, 쏘 예스, 댓 웍스.",
-        "mean": "CET 정오는 KST 오후 8시니까, 네, 가능해요."
-       },
-       {
-        "spk": "Ben",
-        "en": "Perfect. I'll share the API draft by Wednesday 11 a.m. CET, which is 7 p.m. KST.",
-        "ko": "퍼펙트. 아일 셰어 디 에이피아이 드래프트 바이 웬즈데이 일레븐 에이엠 씨이티, 위치 이즈 세븐 피엠 케이에스티.",
-        "mean": "좋아요. API 초안은 수요일 CET 오전 11시, KST 오후 7시까지 공유할게요."
-       },
-       {
-        "spk": "Claire",
-        "en": "Great. And if the API slips, let's use the mock data as a backup.",
-        "ko": "그레잇. 앤 이프 디 에이피아이 슬립스, 레츠 유즈 더 막 데이터 애즈 어 백업.",
-        "mean": "좋아요. API가 늦어지면 목 데이터를 대안으로 쓰죠."
-       },
-       {
-        "spk": "Ben",
-        "en": "Agreed. I'll post a short recap in the channel after this call.",
-        "ko": "어그리드. 아일 포스트 어 쇼트 리캡 인 더 채널 애프터 디스 콜.",
-        "mean": "동의합니다. 통화 후에 채널에 짧은 요약을 올릴게요."
+        "spk": "PO",
+        "en": "I'm syncing with the dev lead now, and I'll send an updated ETA by 5 PM CET.",
+        "ko": "아임 싱킹 윋 더 데브 리드 나우, 앤 아일 센던 업데이티드 이티에이 바이 파이브 피엠 씨이티.",
+        "mean": "지금 개발팀 리드와 맞춰 보고 있고, 오후 5시(CET · 중부유럽 표준시)까지 수정된 예상 완료 시점(ETA)을 보내드릴게요."
        }
       ]
      },
      "chunks": [
       {
-       "id": "b-d2-1",
-       "chunk": "My team can own ~ by ~",
-       "chunkKo": "우리 팀이 ~을 ~까지 맡을 수 있어요",
-       "example": "My team can own the design by Friday.",
-       "exampleKo": "마이 팀 캔 온 더 디자인 바이 프라이데이.",
-       "exampleMean": "우리 팀이 디자인을 금요일까지 맡을 수 있어요.",
-       "tip": "own은 '맡다/책임지다'. by + 마감 시각을 꼭 붙여요.",
-       "audio": "audio/chunk-b-d2-1.mp3"
+       "id": "p7",
+       "cat": "meeting",
+       "chunk": "follow up on ~",
+       "chunkPron": "팔로 업 온 ~ (팔로워번)",
+       "chunkKo": "~에 대해 후속 확인하다",
+       "example": "I'll follow up on that request with the dev team.",
+       "exampleKo": "아일 팔로워번 댓 리퀘스트 윋 더 데브 팀.",
+       "exampleMean": "그 요청 건은 개발팀에 후속 확인해 볼게요.",
+       "tip": "follow up on + 이슈/요청, follow up with + 사람. 뒤에 담당자와 마감 시간을 붙이면 더 명확해요.",
+       "audio": "audio/p7.mp3"
       },
       {
-       "id": "b-d2-2",
-       "chunk": "Could you make it ~?",
-       "chunkKo": "~로 맞춰 주시겠어요?",
-       "example": "Could you make it noon CET?",
-       "exampleKo": "쿠쥬 메이킷 눈 씨이티?",
-       "exampleMean": "CET 정오로 맞춰 주시겠어요?",
-       "tip": "시간을 당기거나 미룰 때 'make it + 시간'. CET 정오는 KST 오후 8시예요.",
-       "audio": "audio/chunk-b-d2-2.mp3"
+       "id": "p8",
+       "cat": "meeting",
+       "chunk": "just to clarify",
+       "chunkPron": "저스트 투 클래러파이 (저스투 클래러파이)",
+       "chunkKo": "확실히 짚고 넘어가자면",
+       "example": "Just to clarify, is the deadline this Friday?",
+       "exampleKo": "저스투 클래러파이, 이즈 더 데드라인 디스 프라이데이?",
+       "exampleMean": "확실히 짚고 넘어가자면, 마감이 이번 주 금요일 맞나요?",
+       "tip": "Just to confirm(~인지 확인차)과 비슷하지만 clarify는 '헷갈리는 내용을 명확히 짚을 때' 써요.",
+       "audio": "audio/p8.mp3"
       },
       {
-       "id": "b-d2-3",
-       "chunk": "CET is eight hours behind KST.",
-       "chunkKo": "CET는 KST보다 8시간 느려요",
-       "example": "CET is eight hours behind KST, so noon CET is 8 p.m. KST.",
-       "exampleKo": "씨이티 이즈 에이트 아워즈 비하인드 케이에스티, 쏘 눈 씨이티 이즈 에잇 피엠 케이에스티.",
-       "exampleMean": "CET는 KST보다 8시간 느려서 CET 정오는 KST 오후 8시예요.",
-       "tip": "겨울 기준 CET = KST − 8시간. 여름(CEST)에는 7시간 차이예요. behind는 '뒤처진'.",
-       "audio": "audio/chunk-b-d2-3.mp3"
+       "id": "p9",
+       "cat": "status",
+       "chunk": "Everything is on track.",
+       "chunkPron": "에브리띵 이즈 온 트랙 (에브리띵즈 온 트랙)",
+       "chunkKo": "모든 게 일정대로 순조롭습니다.",
+       "example": "No blockers so far — everything is on track.",
+       "exampleKo": "노 블라커즈 소 파 — 에브리띵즈 온 트랙.",
+       "exampleMean": "지금까지 막히는 건 없고, 모든 게 순조롭습니다.",
+       "tip": "on track은 '일정대로 가는 중'. No blockers so far를 앞에 붙이면 진행 상태 보고가 깔끔해져요.",
+       "audio": "audio/p9.mp3"
       },
       {
-       "id": "b-d2-4",
-       "chunk": "Let's use ~ as a backup.",
-       "chunkKo": "~을 대안으로 쓰죠",
-       "example": "If the API slips, let's use the mock data as a backup.",
-       "exampleKo": "이프 디 에이피아이 슬립스, 레츠 유즈 더 막 데이터 애즈 어 백업.",
-       "exampleMean": "API가 늦어지면 목 데이터를 대안으로 쓰죠.",
-       "tip": "slip은 '일정이 밀리다'. backup 앞에는 as를 써요.",
-       "audio": "audio/chunk-b-d2-4.mp3"
+       "id": "p10",
+       "cat": "status",
+       "chunk": "We're all set.",
+       "chunkPron": "위어 올 셋 (위어롤 셋)",
+       "chunkKo": "준비 다 됐습니다.",
+       "example": "Slides and links are ready. We're all set for the call.",
+       "exampleKo": "슬라이즈 앤 링크스 아 레디. 위어롤 셋 포 더 콜.",
+       "exampleMean": "발표 자료랑 링크 다 준비됐고, 통화 들어갈 준비 끝났습니다.",
+       "tip": "all set은 '준비 완료'. We're all set for + 일정/이벤트로 쓰면 자연스러워요.",
+       "audio": "audio/p10.mp3"
+      },
+      {
+       "id": "p11",
+       "cat": "status",
+       "chunk": "Something urgent came up.",
+       "chunkPron": "썸띵 어전트 케이멉",
+       "chunkKo": "급한 일이 생겼어요.",
+       "example": "Sorry for the late notice, something urgent came up.",
+       "exampleKo": "쏘리 포 더 레잇 노티스, 썸띵 어전트 케이멉.",
+       "exampleMean": "늦게 알려드려 죄송한데, 급한 일이 생겼어요.",
+       "tip": "일정을 급히 바꿀 때는 사과 한마디(Sorry for the late notice)와 함께 이유를 짧게 말해요.",
+       "audio": "audio/p11.mp3"
+      },
+      {
+       "id": "p12",
+       "cat": "status",
+       "chunk": "keep you posted",
+       "chunkPron": "킵 유 포스티드 (키뷰 포스티드)",
+       "chunkKo": "계속 진행 상황 공유드릴게요",
+       "example": "I'm checking with them now and will keep you posted.",
+       "exampleKo": "아임 체킹 윋 뎀 나우 앤 윌 키뷰 포스티드.",
+       "exampleMean": "지금 그쪽이랑 확인 중이고, 계속 상황 공유드릴게요.",
+       "tip": "keep + 사람 + posted = 계속 알려 주다. 업데이트가 늦어질 때 마무리 문장으로 써요.",
+       "audio": "audio/p12.mp3"
       }
      ],
      "roleplays": [
       {
-       "id": "rp-b-d2-1",
-       "situation": "킥오프 미팅 후 역할 분담 확정 (베를린-서울)",
-       "q": "Thanks for the call. Can you confirm who owns what and by when?",
-       "qKo": "땡스 펄 더 콜. 캔 유 컌펌 후 오운즈 왓 앤 바이 웬?",
-       "qMean": "통화 감사합니다. 누가 무엇을 언제까지 맡는지 확인해 주실 수 있나요?",
-       "qAudio": "audio/rp-b-d2-1-q.mp3",
-       "a": "Bottom line, we're ready to start. I'll own the design and send it by Friday noon CET, which is 8 p.m. KST. Ben will share the API draft by Wednesday 11 a.m. CET. If the design slips, we'll use the old template as a backup.",
-       "aKo": "바텀 라인, 위어 레디 투 스타트. 아일 온 더 디자인 앤 센딧 바이 프라이데이 눈 씨이티, 위치 이즈 에잇 피엠 케이에스티. 벤 윌 셰어 디 에이피아이 드래프트 바이 웬즈데이 일레븐 에이엠 씨이티. 이프 더 디자인 슬립스, 위윌 유즈 디 올드 템플릿 애즈 어 백업.",
-       "aMean": "결론부터 말하면 시작할 준비가 됐습니다. 제가 디자인을 맡아 금요일 CET 정오, 즉 KST 오후 8시까지 보낼게요. 벤이 수요일 CET 오전 11시까지 API 초안을 공유합니다. 디자인이 늦어지면 기존 템플릿을 대안으로 쓰겠습니다.",
-       "aAudio": "audio/rp-b-d2-1-a.mp3",
-       "tip": "킥오프 정리는 '결론 → 담당·마감(CET와 KST를 함께) → 대안' 순서로. 'who owns what and by when'은 업무 분담을 확인하는 가장 흔한 질문이에요.",
+       "id": "r2",
+       "day": 2,
+       "situation": "회의록·액션 아이템 공유와 개발팀 팔로업 (CET)",
+       "q": "Thanks everyone! Jungho, could you share the meeting notes and action items with the team today? Also, please follow up on the server request with the dev team.",
+       "qKo": "땡스 에브리원! 정호, 쿠쥬 쉐어 더 미링 노츠 앤 액션 아이럼즈 윋 더 팀 투데이? 올소, 플리즈 팔로워번 더 서버 리퀘스트 윋 더 데브 팀.",
+       "qMean": "다들 수고했어요! 정호님, 오늘 팀에 회의록이랑 할 일 목록 공유해 줄 수 있나요? 그리고 개발팀에 서버 요청 건도 후속 확인 부탁해요.",
+       "qAudio": "audio/r2_q.mp3",
+       "a": "Will do. I'll share the meeting notes and action items by noon CET, and I'm checking with the dev team on the server request right now — I'll update you by 9 AM CET tomorrow.",
+       "aKo": "윌 두. 아일 쉐어 더 미링 노츠 앤 액션 아이럼즈 바이 눈 씨이티, 앤 아임 체킹 윋 더 데브 팀 온 더 서버 리퀘스트 라잇 나우 — 아일 업데잇 유 바이 나인 에이엠 씨이티 투마로우.",
+       "aMean": "네 진행하겠습니다. 벨기에 정오(한국 밤 8시)까지 회의록과 할 일을 공유드리고, 서버 요청 건은 지금 바로 개발팀에 확인 중이니 내일 오전 9시(CET)까지 결과 업데이트드리겠습니다.",
+       "aAudio": "audio/r2_a.mp3",
+       "tip": "회의록·팔로업 요청에는 '무엇을 언제까지'를 둘 다 답하세요. 아직 미확정이면 지금 확인 중(now)과 다음 업데이트 마감(by 9 AM CET)을 약속하면 됩니다.",
        "formula": [
-        "결론 먼저 — 'Bottom line, we're ready to start.'",
-        "다음 액션·마감 — 'I'll own the design and send it by Friday noon CET (8 p.m. KST).'",
-        "대안 제시 — 'If the design slips, we'll use the old template as a backup.'"
+        "결론 먼저(BLUF) — 'Will do. I'll share the meeting notes and action items by noon CET.'",
+        "다음 액션·담당 — 'I'm checking with the dev team on the server request right now.'",
+        "후속 마감 — 'I'll update you by 9 AM CET tomorrow.'"
        ]
       }
      ],
@@ -4039,32 +3992,34 @@ window.APP_DATA = {
       {
        "id": "qz-b-d2-1",
        "type": "blank",
-       "prompt": "‘CET는 KST보다 8시간 느려요.’ — 빈칸에 알맞은 말을 고르세요.",
-       "sentence": "CET is eight hours ___ KST.",
+       "prompt": "‘모든 게 일정대로 순조롭습니다.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Everything is ___ track.",
        "options": [
-        "behind",
-        "after",
-        "before",
-        "back"
+        "on",
+        "in",
+        "at",
+        "by"
        ],
-       "answer": "behind",
-       "explain": "CET is eight hours behind KST. ‘CET가 KST보다 8시간 느려요(뒤처져요)’. 시간이 더 느리다는 뜻은 전치사 behind로 말해요. back은 부사라서 hours 뒤에 바로 오지 못해요."
+       "answer": "on",
+       "explain": "Everything is on track. ‘모든 게 일정대로 순조롭습니다’. on track은 ‘일정대로 가는 중’이라는 뜻이에요. in·at·by는 track과 함께 이 뜻으로 쓰지 않아요."
       },
       {
        "id": "qz-b-d2-2",
        "type": "order",
-       "prompt": "‘우리 팀이 디자인을 금요일까지 맡을 수 있어요.’가 되도록 단어를 순서대로 누르세요.",
+       "prompt": "‘그 요청 건은 개발팀에 후속 확인해 볼게요.’가 되도록 단어를 순서대로 누르세요.",
        "words": [
-        "My",
-        "team",
-        "can",
-        "own",
+        "I'll",
+        "follow",
+        "up",
+        "on",
+        "that",
+        "request",
+        "with",
         "the",
-        "design",
-        "by",
-        "Friday."
+        "dev",
+        "team."
        ],
-       "explain": "My team can own ~ by ~. ‘우리 팀이 ~을 ~까지 맡을 수 있어요’. 여기서 own은 ‘책임지고 맡다’, ‘~까지(늦어도 그때)’는 by(~까지)를 써요. can 뒤에는 동사원형 own."
+       "explain": "I'll follow up on ~ with ~. ‘~을 ~에게 후속 확인하다’. follow up on + 이슈/요청, follow up with + 사람이에요."
       }
      ]
     },
@@ -4930,6 +4885,116 @@ window.APP_DATA = {
        "explain": "Who sends ~, and by when? ‘누가 ~을 언제까지 보내나요?’. 주어 Who가 3인칭 단수라서 sends(-s)를 쓰고, ‘언제까지’는 by when을 문장 끝에 둬요."
       }
      ]
+    }
+   ],
+   "acronyms": [
+    {
+     "abbr": "PO",
+     "full": "Project Officer",
+     "ko": "프로젝트 오피서",
+     "desc": "PM 옆에서 회의록·일정·문서·팀 간 조율을 챙기는 핵심 실무 역할"
+    },
+    {
+     "abbr": "PM",
+     "full": "Project Manager",
+     "ko": "프로젝트 매니저",
+     "desc": "하나의 프로젝트 전체 일정·예산·품질을 책임지는 관리자"
+    },
+    {
+     "abbr": "PMO",
+     "full": "Project Management Office",
+     "ko": "프로젝트 관리 조직",
+     "desc": "여러 프로젝트의 진행 표준과 관리를 총괄하는 부서"
+    },
+    {
+     "abbr": "CET",
+     "full": "Central European Time",
+     "ko": "중부유럽 표준시",
+     "desc": "벨기에 본사 겨울 기준 시간 (한국보다 8시간 느림 · 서머타임은 CEST, 7시간 느림)"
+    },
+    {
+     "abbr": "CEST",
+     "full": "Central European Summer Time",
+     "ko": "중부유럽 서머타임",
+     "desc": "여름철에 CET 대신 쓰는 시간 (한국보다 7시간 느림)"
+    },
+    {
+     "abbr": "KST",
+     "full": "Korea Standard Time",
+     "ko": "한국 표준시",
+     "desc": "한국 시간 기준 (예: 오후 8시 KST = 정오 12시 CET)"
+    },
+    {
+     "abbr": "CR",
+     "full": "Change Request",
+     "ko": "변경 요청",
+     "desc": "진행 중이던 프로젝트의 기능·일정·범위를 수정해 달라는 공식 요청"
+    },
+    {
+     "abbr": "BLUF",
+     "full": "Bottom Line Up Front",
+     "ko": "두괄식 보고",
+     "desc": "배경 설명보다 결론과 핵심 답을 맨 첫 줄에 먼저 말하는 외국계 보고 방식"
+    },
+    {
+     "abbr": "ETA",
+     "full": "Estimated Time of Arrival",
+     "ko": "예상 완료 시점",
+     "desc": "작업·전달이 끝날 것으로 예상되는 시점 (예: ETA 5 PM CET)"
+    },
+    {
+     "abbr": "EOD",
+     "full": "End of Day",
+     "ko": "오늘 업무 종료 시까지",
+     "desc": "오늘 업무가 끝나는 시간까지, 즉 '오늘 안에' (예: by EOD)"
+    },
+    {
+     "abbr": "ASAP",
+     "full": "As Soon As Possible",
+     "ko": "가능한 한 빨리",
+     "desc": "다급할 때 쓰지만 구체적인 시각을 함께 주는 게 좋아요"
+    },
+    {
+     "abbr": "FYI",
+     "full": "For Your Information",
+     "ko": "참고로 공유",
+     "desc": "결정이나 요청 없이 그냥 참고하라고 공유할 때"
+    },
+    {
+     "abbr": "TBD",
+     "full": "To Be Determined",
+     "ko": "추후 결정",
+     "desc": "아직 정해지지 않은 일정·담당자를 표시할 때"
+    },
+    {
+     "abbr": "API",
+     "full": "Application Programming Interface",
+     "ko": "응용프로그램 연동 규격",
+     "desc": "프로그램끼리 데이터를 주고받는 창구 (예: API integration)"
+    },
+    {
+     "abbr": "QA",
+     "full": "Quality Assurance",
+     "ko": "품질 검증",
+     "desc": "출시 전에 오류와 품질을 점검하는 과정"
+    },
+    {
+     "abbr": "WIP",
+     "full": "Work In Progress",
+     "ko": "진행 중",
+     "desc": "아직 완료되지 않고 진행 중인 작업"
+    },
+    {
+     "abbr": "OOO",
+     "full": "Out Of Office",
+     "ko": "부재중",
+     "desc": "자리를 비웠거나 휴가 중인 상태 (예: I'm OOO tomorrow)"
+    },
+    {
+     "abbr": "RSVP",
+     "full": "Répondez s'il vous plaît",
+     "ko": "회신 부탁드립니다",
+     "desc": "초대·회의에 참석 여부를 회신해 달라는 표시"
     }
    ]
   }
