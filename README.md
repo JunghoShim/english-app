@@ -15,9 +15,10 @@
 |---|---|---|
 | 홈 — 파트 선택 | `#/home` (처음 열면 여기) | `01 기초(Foundation)` · `02 일상(Daily Life)` · `03 여행(Travel)` · `04 비즈니스(Business)` 4개 파트 카드. 카드마다 **1주차 진행률(`N/7일 완료`)**, 7칸 진행 점, `Day 1부터 시작하기` / `이어서 학습하기 · Day N` |
 | 1주차 일차 목록 | `#/<part>` 예: `#/foundation` | 상단 `← 파트 선택으로`, 파트 히어로 + 1주차 진행률, **Day 1~7 카드**(`Day 1 · 첫 만남, 5분 수다` 형식 제목, 핵심 키워드 1줄, 쉐도잉/청크/롤플레이 개수, `학습 전` / `N/4 진행 중` / `완료`) |
-| 일차 학습 | `#/<part>/day/<1~7>` 예: `#/foundation/day/2` | 상단 `← 1주차 목록으로`, Day 히어로(상태 배지), 할당량 체크 → 실전 쉐도잉 → 핵심 청크 → 실전 롤플레이 Q&A, 하단 이전/다음 Day 이동 |
+| 일차 학습 | `#/<part>/day/<1~7>` 예: `#/foundation/day/2` | 상단 `← 1주차 목록으로`, Day 히어로(상태 배지), 할당량 체크 → 실전 쉐도잉 → 핵심 청크 → 실전 롤플레이 Q&A → **4. 오늘의 패턴 퀴즈**, 하단 이전/다음 Day 이동 |
 
 - 할당량 4개를 모두 체크하면 그 Day가 **완료** 처리되고, 일차 목록의 상태 배지·파트 진행률(`N/7일 완료`)·홈 카드 진행률에 자동 반영된다(`localStorage` 키 `daily-english-v2`).
+- 할당량 4번째 항목(`오늘의 패턴 퀴즈 2문제 모두 맞히기 — …`)은 아래 **4. 오늘의 패턴 퀴즈** 2문제를 모두 맞히면 자동으로 체크된다. 퀴즈 풀이 상태(정답·오답 시도·조립 중인 단어)도 같은 `localStorage`의 `quiz` 필드에 저장되어 새로고침해도 유지된다.
 - 기존 v1(`daily-english-v1`) 기록은 첫 로드 때 자동 이전: 날짜별 체크를 합쳐 각 파트 **Day 1** 체크로 옮기고, 암기 배지·롤플레이 답변 메모는 그대로 유지한다.
 
 ## 파일 구성
@@ -26,10 +27,10 @@
 |---|---|
 | `index.html` | 앱 셸 (헤더 · 메인 · 푸터 · 토스트). 파트 탭 대신 브랜드를 누르면 홈(`#/home`)으로 |
 | `styles.css` | 모바일 퍼스트 스타일. 라이트/다크 자동(`prefers-color-scheme`) + 헤더 버튼으로 자동→밝게→어둡게 수동 전환. 홈 파트 카드·일차 목록·뒤로가기·페이저 스타일 포함 |
-| `data.js` | 학습 콘텐츠 전체 (`window.APP_DATA`) — `work/english-tmp/content.json`에서 생성 (`parts[].days[]` 7일 구조) |
-| `app.js` | 해시 라우팅(홈/일차 목록/일차 학습), localStorage 학습 기록, 쉐도잉/청크/롤플레이 플레이어 |
+| `data.js` | 학습 콘텐츠 전체 (`window.APP_DATA`) — `work/english-tmp/content.json`에서 생성 (`parts[].days[]` 7일 구조, 각 Day에 `quiz` 2문제 포함) |
+| `app.js` | 해시 라우팅(홈/일차 목록/일차 학습), localStorage 학습 기록, 쉐도잉/청크/롤플레이 플레이어, 패턴 퀴즈 즉시 채점·자동 체크 연동 |
 | `manifest.json` | PWA 매니페스트 (앱 이름, 아이콘 192/512/maskable, standalone, `start_url: "./"`) |
-| `sw.js` | 서비스 워커 — 앱 셸 + 오디오 212개 프리캐시(`daily-english-v4`). `Range` 요청은 네트워크로 통과시켜 iOS Safari 미디어 호환. 새 SW가 기존 방문자를 넘겨받으면 페이지를 한 번 새로고침 |
+| `sw.js` | 서비스 워커 — 앱 셸 + 오디오 212개 프리캐시(`daily-english-v5`). `Range` 요청은 네트워크로 통과시켜 iOS Safari 미디어 호환. 새 SW가 기존 방문자를 넘겨받으면 페이지를 한 번 새로고침 |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-16/32/64.png` |
 | `audio/` | `speech` 명령으로 만든 원어민 mp3 **212개** (Day 1 기존 44개 + Day 2~7 신규 168개) |
 
@@ -58,10 +59,11 @@
 2. **실전 쉐도잉 트랙** — 2인 대화 mp3, `1.0x 원어민 속도` / `0.85x 천천히 듣기` 버튼(같은 파일의 playbackRate 전환), 재생 위치 슬라이더, `스크립트 보기/가리기` 토글(처음엔 숨김 → 펼치면 대사별 발음·뜻).
 3. **핵심 청크 카드** — 청크 + 예문이 처음부터 펼쳐진 상태. 예문별 연음 발음·뜻·원어민 오디오 버튼·한 줄 팁, `암기` 배지(누르면 "암기 완료"로 저장).
 4. **실전 롤플레이 Q&A** — 상대방 질문(영어·발음·뜻·질문 듣기)을 보고 답변을 직접 타이핑(초안 자동 저장, 글자 수 표시) → `모범 답변 & 뉘앙스 팁 보기` → 모범 답변(영어·발음·뜻·답변 듣기) + 뉘앙스 팁. 비즈니스 파트는 **일잘러 3단 공식** 박스가 함께 나온다.
+5. **4. 오늘의 패턴 퀴즈 (즉시 채점)** — 28개 Day 전체에 2문제씩(총 56문제): `blank`(빈칸 4지선다) 1문제 + `order`(단어 블록 문장 조립) 1문제. 보기를 누르거나 단어 조립을 마치면 즉시 정답/오답 피드백과 한글 해설이 뜨고, 틀리면 같은 문제를 다시 풀 수 있다(빈칸 오답 보기는 ✕ 표시 후 비활성, 조립은 배열된 단어를 눌러 되돌리기). 2문제를 모두 맞히면 할당량 4번이 자동 체크되고 섹션 하단에 완료 배너가 나타난다.
 
 ## 수정·재배포 방법
 
-원본 데이터는 `work/english-tmp/content.json` 하나다 (Day 2~7 원고는 `work/english-tmp/week1/*-d2-7.json` → `merge_content.py`로 합침).
+원본 데이터는 `work/english-tmp/content.json` 하나다 (Day 2~7 원고는 `work/english-tmp/week1/*-d2-7.json` → `merge_content.py`로 합침). 28일 패턴 퀴즈(`quiz`)와 할당량 4번 문구는 `work/english-tmp/add_quiz.py`가 `content.json`과 `data.js`에 함께 넣는다.
 
 ```bash
 # 0) Day 2~7 원고를 고쳤다면 content.json 다시 합치기 + 구조 검증
@@ -84,4 +86,5 @@ git add -A && git commit -m "…" && git push origin main
 - GitHub Pages 빌드 확인: `gh api repos/JunghoShim/english-app/pages/builds/latest --jq '.status'` → `built`.
 - 이전 주소 `Test1028/english/`는 삭제하지 않고 그대로 둔다(구버전 캐시 v3).
 - `Test1028` 저장소의 다른 경로(`/valuex/`, `/konkuk/`, `/foodbridge/`)는 건드리지 않는다.
-- 검증 결과·스크린샷: `deliverables/english-study-pwa-verify/` (`w1_local_verify.json`, `w1_live_verify.json`, `w1_local_*.png`, `w1_live_*.png`).
+- 검증 결과·스크린샷: `deliverables/english-study-pwa-verify/` (`w1_local_verify.json`, `w1_live_verify.json`, `w1_local_*.png`, `w1_live_*.png`, 패턴 퀴즈는 `quiz_local_verify.json`, `quiz_live_verify.json`, `quiz_local_*.png`, `quiz_live_*.png`).
+- 패턴 퀴즈 로컬 검증: `LD_LIBRARY_PATH=/workspace/.browserlibs/root/usr/lib/x86_64-linux-gnu python3 work/english-tmp/quiz_local_test.py` (390×844, 61개 체크)

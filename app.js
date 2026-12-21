@@ -3,6 +3,7 @@
    - 홈(파트 선택) → 1주차 Day 1~7 목록 → 일차 학습 화면 (해시 라우팅)
    - 일차 학습: 할당량 체크 → 쉐도잉 트랙(1.0x/0.85x·스크립트 토글)
      → 핵심 청크 카드(예문 펼침·오디오·암기 체크) → 실전 롤플레이 Q&A
+     → 4. 오늘의 패턴 퀴즈(즉시 채점·2문제 정답 시 할당량 4번 자동 체크)
    - 학습 기록은 기기별 localStorage (daily-english-v2)
    ========================================================= */
 (function () {
@@ -63,12 +64,13 @@
     msg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>',
     star: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>',
     list: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 10 1.8 1.8L13 8.5"/><path d="M15 10.5h2"/><path d="M8 15.5h9"/></svg>',
-    book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg>'
+    book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg>',
+    quiz: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m7.8 12 2.8 2.8 5.6-6"/></svg>'
   };
 
   /* ---------- 상태 저장 (기기별 localStorage) ---------- */
   function defaultState() {
-    return { theme: 'auto', checks: {}, completedAt: {}, memo: {}, drafts: {} };
+    return { theme: 'auto', checks: {}, completedAt: {}, memo: {}, drafts: {}, quiz: {} };
   }
 
   function migrateLegacy() {
@@ -120,6 +122,7 @@
   if (!state.completedAt || typeof state.completedAt !== 'object') state.completedAt = {};
   if (!state.memo || typeof state.memo !== 'object') state.memo = {};
   if (!state.drafts || typeof state.drafts !== 'object') state.drafts = {};
+  if (!state.quiz || typeof state.quiz !== 'object') state.quiz = {};
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 환경은 무시 */ }
@@ -232,7 +235,7 @@
       '<section class="home-hero">' +
         '<span class="eyebrow">1주차 커리큘럼 · DAY 1–7</span>' +
         '<h2>어떤 영어부터 시작할까요?</h2>' +
-        '<p class="home-desc">4개 파트, 각 7일 코스(총 ' + total + '일). 파트를 고르면 1일차부터 실전 쉐도잉 · 핵심 청크 · 롤플레이로 매일 10분씩 학습해요.</p>' +
+        '<p class="home-desc">4개 파트, 각 7일 코스(총 ' + total + '일). 파트를 고르면 1일차부터 실전 쉐도잉 · 핵심 청크 · 롤플레이 · 패턴 퀴즈로 매일 10분씩 학습해요.</p>' +
         '<div class="home-stats">' +
           '<div class="stat"><b>' + done + '/' + total + '</b><span>완료한 Day</span></div>' +
           '<div class="stat"><b>' + streakDays() + '일</b><span>연속 학습</span></div>' +
@@ -257,7 +260,7 @@
         '<span class="day-main">' +
           '<span class="day-title">Day ' + d.day + ' · ' + esc(d.title) + '</span>' +
           '<span class="day-key">' + esc(d.keywords) + '</span>' +
-          '<span class="day-meta">쉐도잉 ' + d.shadow.lines.length + '줄 · 청크 ' + d.chunks.length + '개 · 롤플레이 ' + d.roleplays.length + '개</span>' +
+          '<span class="day-meta">쉐도잉 ' + d.shadow.lines.length + '줄 · 청크 ' + d.chunks.length + '개 · 롤플레이 ' + d.roleplays.length + '개' + (d.quiz && d.quiz.length ? ' · 퀴즈 ' + d.quiz.length + '개' : '') + '</span>' +
         '</span>' + status + '</a></li>';
     }).join('');
     return '<section class="part-screen" data-part="' + p.id + '">' +
@@ -279,10 +282,12 @@
 
   function quotaHtml(day) {
     var items = day.quota.map(function (q, i) {
+      var isQuiz = i === day.quota.length - 1 && day.quiz && day.quiz.length;
       return '<li><label class="quota-item">' +
         '<input class="js-check" type="checkbox" data-idx="' + i + '">' +
         '<span class="quota-box" aria-hidden="true">' + IC.check + '</span>' +
         '<span class="quota-txt">' + esc(q) + '</span>' +
+        (isQuiz ? '<span class="quota-auto">퀴즈 연동</span>' : '') +
         '</label></li>';
     }).join('');
     return '<section class="card quota-card">' +
@@ -299,7 +304,7 @@
         '<div class="stat"><b class="js-memo-count">0/' + day.chunks.length + '</b><span>암기한 청크</span></div>' +
       '</div>' +
       '<div class="week-row js-week" aria-label="최근 7일 학습 현황"></div>' +
-      '<p class="save-note"><b>모든 항목을 체크하면 이 일차 완료!</b> 완료한 Day는 1주차 목록과 홈 진행률에 바로 반영돼요. 기록은 이 기기의 브라우저(localStorage)에만 저장돼요.</p>' +
+      '<p class="save-note"><b>모든 항목을 체크하면 이 일차 완료!</b> 4번 항목은 아래 <b>4. 오늘의 패턴 퀴즈</b> 2문제를 모두 맞히면 자동으로 체크돼요. 완료한 Day는 1주차 목록과 홈 진행률에 바로 반영돼요. 기록은 이 기기의 브라우저(localStorage)에만 저장돼요.</p>' +
       '</section>';
   }
 
@@ -421,6 +426,330 @@
       '</section>';
   }
 
+  /* ---------- 4. 오늘의 패턴 퀴즈 (즉시 채점) ---------- */
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  // 단어 블록을 문제 id 기반으로 섞어서, 새로고침해도 같은 배치가 나오고 정답 순서와는 다르게 보여요.
+  function orderPermutation(q) {
+    var n = q.words.length;
+    var perm = [], h = hashStr(q.id);
+    for (var i = 0; i < n; i++) perm.push(i);
+    for (var k = n - 1; k > 0; k--) {
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+      var j = h % (k + 1);
+      var t = perm[k]; perm[k] = perm[j]; perm[j] = t;
+    }
+    var identity = true;
+    for (var m = 0; m < n; m++) if (perm[m] !== m) { identity = false; break; }
+    if (identity && n > 1) perm.push(perm.shift());
+    return perm;
+  }
+  function getQuizState(qid) {
+    var qs = state.quiz[qid];
+    return (qs && typeof qs === 'object') ? qs : null;
+  }
+  function emptyQuizState(q) {
+    return q.type === 'order'
+      ? { picked: [], attempted: false, wrong: false, solved: false }
+      : { wrong: [], solved: false };
+  }
+  function ensureQuizState(q) {
+    var qs = getQuizState(q.id);
+    if (!qs) {
+      qs = emptyQuizState(q);
+      state.quiz[q.id] = qs;
+    }
+    qs.solved = !!qs.solved;
+    if (q.type === 'order') {
+      if (!Array.isArray(qs.picked)) qs.picked = [];
+      qs.attempted = !!qs.attempted;
+      qs.wrong = !!qs.wrong;
+    } else {
+      if (!Array.isArray(qs.wrong)) qs.wrong = [];
+    }
+    return qs;
+  }
+  function quizSolvedCount(day) {
+    var c = 0;
+    (day.quiz || []).forEach(function (q) { var qs = getQuizState(q.id); if (qs && qs.solved) c++; });
+    return c;
+  }
+  function dayQuizAllSolved(day) {
+    return !!(day.quiz && day.quiz.length) && quizSolvedCount(day) === day.quiz.length;
+  }
+
+  function quizCardHtml(q, idx) {
+    var isOrder = q.type === 'order';
+    var head = '<div class="quiz-head">' +
+      '<span class="quiz-step">Q' + (idx + 1) + '</span>' +
+      '<span class="quiz-type">' + (isOrder ? '문장 조립' : '빈칸 채우기') + '</span>' +
+      '<span class="quiz-status js-qstatus"></span>' +
+      '</div>';
+    var body;
+    if (isOrder) {
+      body = '<p class="quiz-prompt">' + esc(q.prompt) + '</p>' +
+        '<div class="quiz-build js-qbuild" aria-live="polite"></div>' +
+        '<div class="quiz-bank-wrap js-qbank-wrap"><span class="quiz-bank-label">단어 블록</span><div class="quiz-bank js-qbank"></div></div>';
+    } else {
+      var parts = q.sentence.split('___');
+      body = '<p class="quiz-prompt">' + esc(q.prompt) + '</p>' +
+        '<p class="quiz-sentence">' + esc(parts[0]) + '<span class="quiz-blank js-blank" aria-live="polite">?</span>' + esc(parts[1] || '') + '</p>' +
+        '<div class="quiz-options" role="group" aria-label="보기 선택">' +
+        q.options.map(function (opt, i) {
+          return '<button type="button" class="quiz-opt js-qopt" data-opt="' + i + '">' +
+            '<span class="opt-mark" aria-hidden="true">' + 'ABCD'.charAt(i) + '</span>' +
+            '<span class="opt-txt">' + esc(opt) + '</span>' +
+            '</button>';
+        }).join('') +
+        '</div>';
+    }
+    return '<article class="quiz-card" data-qid="' + esc(q.id) + '" data-type="' + q.type + '" data-qidx="' + idx + '">' +
+      head + body +
+      '<div class="quiz-feedback js-qfb" aria-live="polite" hidden></div>' +
+      '<div class="quiz-explain js-qex" hidden>' +
+        '<span class="tip-icon">' + IC.bulb + '</span>' +
+        '<div><h5>해설</h5><p>' + esc(q.explain) + '</p></div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function quizHtml(p, day) {
+    var solved = quizSolvedCount(day);
+    var total = (day.quiz || []).length;
+    var all = total > 0 && solved === total;
+    var cards = (day.quiz || []).map(function (q, i) { return quizCardHtml(q, i); }).join('');
+    return '<section class="quiz-section' + (all ? ' is-complete' : '') + '" data-part="' + p.id + '">' +
+      '<div class="sec-head">' +
+        '<span class="sec-icon">' + IC.quiz + '</span>' +
+        '<div class="sec-titles"><span class="sec-kicker">PATTERN QUIZ · 즉시 채점</span><h3>4. 오늘의 패턴 퀴즈</h3></div>' +
+        '<span class="sec-count js-quiz-count">' + solved + '/' + total + ' 정답</span>' +
+      '</div>' +
+      '<p class="quiz-lead">오늘 배운 핵심 패턴을 바로 확인해요. 선택하거나 단어를 다 배열하면 즉시 채점되고, 2문제를 모두 맞히면 위 할당량 4번이 자동으로 체크돼요.</p>' +
+      '<div class="quiz-list" style="margin-top:10px">' + cards + '</div>' +
+      '<div class="quiz-done js-quiz-done"' + (all ? '' : ' hidden') + '>' +
+        '<span class="quiz-done-ic">' + IC.check + '</span>' +
+        '<div><b>오늘의 패턴 퀴즈 완료!</b><span>2문제를 모두 맞혔어요. 위 할당량 4번 체크리스트가 자동으로 체크됐어요.</span></div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function paintQuizCard(card, q, qs) {
+    card.classList.toggle('is-solved', !!qs.solved);
+    var isBlank = q.type === 'blank';
+    card.classList.toggle('is-wrong', isBlank ? (qs.wrong.length > 0 && !qs.solved) : (!!qs.wrong && !qs.solved));
+
+    var status = card.querySelector('.js-qstatus');
+    if (status) {
+      var txt = '풀기 전', cls = '';
+      if (qs.solved) { txt = '정답'; cls = 'is-ok'; }
+      else if (!isBlank && qs.picked.length > 0 && !qs.attempted) { txt = '조립 중'; cls = 'is-progress'; }
+      else if (isBlank ? qs.wrong.length > 0 : qs.attempted) { txt = '다시 풀기'; cls = 'is-retry'; }
+      status.textContent = txt;
+      status.className = 'quiz-status js-qstatus' + (cls ? ' ' + cls : '');
+    }
+
+    if (isBlank) {
+      var blank = card.querySelector('.js-blank');
+      if (blank) {
+        blank.textContent = qs.solved ? q.answer : '?';
+        blank.classList.toggle('is-filled', !!qs.solved);
+      }
+      $$('.js-qopt', card).forEach(function (btn) {
+        var idx = parseInt(btn.dataset.opt, 10);
+        var isAns = q.options[idx] === q.answer;
+        var isWrong = qs.wrong.indexOf(idx) >= 0;
+        btn.disabled = !!qs.solved || isWrong;
+        btn.classList.toggle('is-correct', !!qs.solved && isAns);
+        btn.classList.toggle('is-wrong', isWrong);
+        btn.classList.toggle('is-dim', !!qs.solved && !isAns && !isWrong);
+        btn.setAttribute('aria-pressed', (qs.solved && isAns) ? 'true' : 'false');
+        var mark = btn.querySelector('.opt-mark');
+        if (mark) mark.textContent = (qs.solved && isAns) ? '✓' : (isWrong ? '✕' : 'ABCD'.charAt(idx));
+      });
+    } else {
+      var build = card.querySelector('.js-qbuild');
+      var bank = card.querySelector('.js-qbank');
+      var perm = orderPermutation(q);
+      if (build) {
+        build.classList.toggle('is-correct', !!qs.solved);
+        build.classList.toggle('is-wrong', !!qs.wrong && !qs.solved);
+        if (qs.picked.length === 0) {
+          build.innerHTML = '<span class="quiz-placeholder">아래 단어 블록을 순서대로 눌러 문장을 완성하세요</span>';
+        } else {
+          build.innerHTML = qs.picked.map(function (bi, pos) {
+            return '<button type="button" class="quiz-token is-picked js-qtoken js-qpick" data-bi="' + bi + '"' +
+              (qs.solved ? ' disabled' : '') + ' aria-label="' + (pos + 1) + '번째 단어 ' + esc(q.words[bi]) + ' 빼기">' + esc(q.words[bi]) + '</button>';
+          }).join('');
+        }
+      }
+      if (bank) {
+        var unused = perm.filter(function (bi) { return qs.picked.indexOf(bi) < 0; });
+        bank.hidden = !!qs.solved || unused.length === 0;
+        var bankWrap = card.querySelector('.js-qbank-wrap');
+        if (bankWrap) bankWrap.hidden = !!qs.solved || unused.length === 0;
+        bank.innerHTML = unused.map(function (bi) {
+          return '<button type="button" class="quiz-token js-qtoken js-qadd" data-bi="' + bi + '">' + esc(q.words[bi]) + '</button>';
+        }).join('');
+      }
+    }
+
+    var fb = card.querySelector('.js-qfb');
+    if (fb) {
+      if (qs.solved) {
+        fb.hidden = false;
+        fb.className = 'quiz-feedback js-qfb is-ok';
+        fb.innerHTML = '<span class="fb-ic">✓</span><span>' +
+          (isBlank ? '정답이에요! 오늘의 패턴을 정확히 잡았어요.' : '정답이에요! 문장을 정확하게 완성했어요.') + '</span>';
+      } else if (isBlank && qs.wrong.length > 0) {
+        fb.hidden = false;
+        fb.className = 'quiz-feedback js-qfb is-bad';
+        fb.innerHTML = '<span class="fb-ic">✕</span><span>아쉬워요, 오답이에요. 해설을 보고 다른 보기를 다시 골라 보세요.</span>';
+      } else if (!isBlank && qs.wrong) {
+        fb.hidden = false;
+        fb.className = 'quiz-feedback js-qfb is-bad';
+        fb.innerHTML = '<span class="fb-ic">✕</span><span>순서가 아직 맞지 않아요. 단어를 눌러 다시 배열해 보세요.</span>';
+      } else {
+        fb.hidden = true;
+        fb.innerHTML = '';
+      }
+    }
+
+    var ex = card.querySelector('.js-qex');
+    if (ex) {
+      var showEx = !!qs.solved || (isBlank ? qs.wrong.length > 0 : !!qs.attempted);
+      ex.hidden = !showEx;
+    }
+  }
+
+  function paintAllQuiz(root, day) {
+    $$('.quiz-card', root).forEach(function (card) {
+      var qid = card.dataset.qid, q = null;
+      (day.quiz || []).forEach(function (x) { if (x.id === qid) q = x; });
+      if (!q) return;
+      var qs = getQuizState(q.id) || emptyQuizState(q);
+      paintQuizCard(card, q, qs);
+    });
+  }
+
+  function updateQuizSummary(root, day) {
+    if (!root) return;
+    var total = (day.quiz || []).length;
+    var solved = quizSolvedCount(day);
+    var all = total > 0 && solved === total;
+    var sec = root.querySelector('.quiz-section');
+    if (sec) sec.classList.toggle('is-complete', all);
+    $$('.js-quiz-count', root).forEach(function (el) { el.textContent = solved + '/' + total + ' 정답'; });
+    var done = root.querySelector('.js-quiz-done');
+    if (done) done.hidden = !all;
+  }
+
+  // 퀴즈 2문제를 모두 맞히면 할당량 4번째(마지막) 항목을 자동 체크.
+  function syncQuizQuota(pid, n) {
+    var day = findDay(pid, n);
+    if (!day || !dayQuizAllSolved(day)) return false;
+    var qIdx = day.quota.length - 1;
+    if (!checksFor(pid, n)[qIdx]) {
+      setChecked(pid, n, qIdx, true);
+      return true;
+    }
+    return false;
+  }
+
+  function onQuizSolved(pid, n, day) {
+    var qIdx = day.quota.length - 1;
+    var already = !!checksFor(pid, n)[qIdx];
+    var wasDone = dayDone(pid, n);
+    if (dayQuizAllSolved(day) && !already) setChecked(pid, n, qIdx, true);
+    refreshDay();
+    if (!wasDone && dayDone(pid, n)) {
+      toast('🎉 Day ' + n + ' · ' + day.title + ' 완료! 1주차 목록과 홈 진행률에 반영됐어요.');
+    } else if (dayQuizAllSolved(day) && !already) {
+      toast('🎯 패턴 퀴즈 2/2 정답! 할당량 4번이 자동으로 체크됐어요.');
+    }
+  }
+
+  function currentQuizContext(el) {
+    if (currentRoute.view !== 'day' || !el) return null;
+    var card = el.closest('.quiz-card');
+    var day = findDay(currentRoute.pid, currentRoute.day);
+    if (!card || !day || !day.quiz) return null;
+    var qid = card.dataset.qid, q = null;
+    for (var i = 0; i < day.quiz.length; i++) if (day.quiz[i].id === qid) q = day.quiz[i];
+    if (!q) return null;
+    return { day: day, q: q, card: card };
+  }
+
+  function onQuizOption(btn) {
+    var ctx = currentQuizContext(btn);
+    if (!ctx || ctx.q.type !== 'blank') return;
+    var qs = ensureQuizState(ctx.q);
+    if (qs.solved) return;
+    var idx = parseInt(btn.dataset.opt, 10);
+    if (qs.wrong.indexOf(idx) >= 0) return;
+    if (ctx.q.options[idx] === ctx.q.answer) {
+      qs.solved = true;
+      save();
+      onQuizSolved(currentRoute.pid, currentRoute.day, ctx.day);
+    } else {
+      qs.wrong.push(idx);
+      save();
+      paintQuizCard(ctx.card, ctx.q, qs);
+      updateQuizSummary(document.getElementById('day-view'), ctx.day);
+    }
+  }
+
+  function onQuizWordAdd(btn) {
+    var ctx = currentQuizContext(btn);
+    if (!ctx || ctx.q.type !== 'order') return;
+    var qs = ensureQuizState(ctx.q);
+    if (qs.solved) return;
+    var bi = parseInt(btn.dataset.bi, 10);
+    if (qs.picked.indexOf(bi) >= 0) return;
+    qs.picked.push(bi);
+    qs.wrong = false;
+    save();
+    finishOrderIfFull(ctx);
+  }
+
+  function onQuizPickRemove(btn) {
+    var ctx = currentQuizContext(btn);
+    if (!ctx || ctx.q.type !== 'order') return;
+    var qs = ensureQuizState(ctx.q);
+    if (qs.solved) return;
+    var bi = parseInt(btn.dataset.bi, 10);
+    var at = qs.picked.indexOf(bi);
+    if (at < 0) return;
+    qs.picked.splice(at, 1);
+    qs.wrong = false;
+    save();
+    paintQuizCard(ctx.card, ctx.q, qs);
+  }
+
+  function finishOrderIfFull(ctx) {
+    var q = ctx.q, qs = ensureQuizState(q);
+    if (qs.picked.length === q.words.length) {
+      // 같은 단어가 두 번 나와도 순서만 맞으면 정답이 되도록 글자 기준으로 비교해요.
+      var made = qs.picked.map(function (bi) { return q.words[bi]; }).join(' ');
+      if (made === q.words.join(' ')) {
+        qs.solved = true;
+        save();
+        onQuizSolved(currentRoute.pid, currentRoute.day, ctx.day);
+        return;
+      }
+      qs.attempted = true;
+      qs.wrong = true;
+      save();
+    }
+    paintQuizCard(ctx.card, q, qs);
+    updateQuizSummary(document.getElementById('day-view'), ctx.day);
+  }
+
   function dayScreenHtml(p, day) {
     var n = day.day, last = p.days.length;
     var prev = n > 1
@@ -437,7 +766,7 @@
         '<p class="hero-tag">' + esc(day.keywords) + '</p>' +
         '<div class="day-hero-badges"><span class="day-badge js-day-status">학습 전</span><span class="day-badge ghost">' + esc(day.shadow.title) + '</span></div>' +
       '</section>' +
-      quotaHtml(day) + shadowHtml(p, day) + chunksHtml(p, day) + rpHtml(p, day) +
+      quotaHtml(day) + shadowHtml(p, day) + chunksHtml(p, day) + rpHtml(p, day) + quizHtml(p, day) +
       '<div class="day-foot-nav">' + prev + '<a class="pager-btn center" href="#/' + p.id + '">1주차 목록</a>' + next + '</div>' +
       '</section>';
   }
@@ -704,6 +1033,8 @@
     });
     $$('.js-memo-count', view).forEach(function (el) { el.textContent = mc + '/' + day.chunks.length; });
     $$('.js-memo-badge', view).forEach(function (el) { el.textContent = mc + '/' + day.chunks.length + ' 암기'; });
+    paintAllQuiz(view, day);
+    updateQuizSummary(view, day);
     renderWeek();
   }
 
@@ -740,6 +1071,7 @@
       var p3 = findPart(route.pid), d3 = findDay(route.pid, route.day);
       initShadowPlayer(d3);
       restoreDrafts(d3);
+      syncQuizQuota(route.pid, route.day);
       refreshDay();
     }
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -815,12 +1147,13 @@
   }
 
   function onReset() {
-    var ok = window.confirm('이 기기에 저장된 학습 기록(할당량 체크·완료한 Day·암기 배지·롤플레이 답변 메모)을 모두 지울까요?');
+    var ok = window.confirm('이 기기에 저장된 학습 기록(할당량 체크·완료한 Day·암기 배지·롤플레이 답변 메모·패턴 퀴즈 정답)을 모두 지울까요?');
     if (!ok) return;
     state.checks = {};
     state.completedAt = {};
     state.memo = {};
     state.drafts = {};
+    state.quiz = {};
     save();
     render();
     toast('학습 기록을 초기화했어요.');
@@ -840,6 +1173,9 @@
       if ((t = e.target.closest('.js-audio'))) { onAudioBtn(t); return; }
       if ((t = e.target.closest('.js-memo'))) { onMemo(t); return; }
       if ((t = e.target.closest('.js-reveal'))) { toggleReveal(t); return; }
+      if ((t = e.target.closest('.js-qopt'))) { onQuizOption(t); return; }
+      if ((t = e.target.closest('.js-qadd'))) { onQuizWordAdd(t); return; }
+      if ((t = e.target.closest('.js-qpick'))) { onQuizPickRemove(t); return; }
       if ((t = e.target.closest('#themeBtn'))) {
         var i = THEMES.indexOf(state.theme);
         state.theme = THEMES[(i + 1) % THEMES.length];

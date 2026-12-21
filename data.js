@@ -23,7 +23,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 6개 예문 소리 내어 읽기",
       "롤플레이 2개에 직접 영어로 답 써 보기",
-      "오늘 배운 뼈대 문장 1개로 내 문장 만들기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'm learning ~"
      ],
      "shadow": {
       "id": "shadow-foundation",
@@ -194,6 +194,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f2-a.mp3",
        "tip": "'Could you help me with + 물건' 형태로 통째로 외워 두면 바로 써먹을 수 있어요. 'Yes, please.'로 시작하면 부탁이 훨씬 부드러워져요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d1-1",
+       "type": "blank",
+       "prompt": "‘요즘 영어를 배우고 있어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I ___ learning English these days.",
+       "options": [
+        "is",
+        "am",
+        "do",
+        "have"
+       ],
+       "answer": "am",
+       "explain": "‘~하고 있어요’(현재 진행)는 be동사 + -ing: I'm learning ~. 주어 I에는 be동사 am(I am = I'm)을 써요. is는 he/she/it용이고, do·have는 일반동사라서 learning 같은 -ing 형태와 바로 붙지 않아요."
+      },
+      {
+       "id": "qz-f-d1-2",
+       "type": "order",
+       "prompt": "‘지난주에 새 일을 시작했어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I",
+        "started",
+        "a",
+        "new",
+        "job",
+        "last",
+        "week."
+       ],
+       "explain": "I started ~ last week. ‘지난주에’는 문장 끝에 last week를 두고, 과거 일이라 started(과거형)를 써요. ‘새 일’은 관사 a를 붙여 a new job."
+      }
      ]
     },
     {
@@ -204,7 +235,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "좋아하는 것 1개를 'I'm into ~'로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'm really into ~"
      ],
      "shadow": {
       "id": "shadow-foundation-d2",
@@ -330,6 +361,36 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d2-1-a.mp3",
        "tip": "취미를 답할 때 'I usually ~'로 하나, 'I'm also into ~'로 하나 더 얹으면 대화가 끊기지 않아요. 'I like ~'만 반복하면 밋밋해져요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d2-1",
+       "type": "blank",
+       "prompt": "‘어떤 음악을 좋아해요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "What kind of music ___ you like?",
+       "options": [
+        "does",
+        "are",
+        "do",
+        "is"
+       ],
+       "answer": "do",
+       "explain": "What kind of ~ do you like? 일반동사 like가 있으니 조동사 do로 질문해요. 주어 you에는 do를 쓰고, does는 he/she/it에만 써요. be동사 are·is를 쓰면 like와 동사가 겹쳐 틀려요."
+      },
+      {
+       "id": "qz-f-d2-2",
+       "type": "order",
+       "prompt": "‘요즘 요리에 푹 빠졌어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'm",
+        "really",
+        "into",
+        "cooking",
+        "these",
+        "days."
+       ],
+       "explain": "I'm really into ~ ‘~에 푹 빠졌어요’. be동사 다음에 really(정말) + into(~에)를 붙이고, ‘요즘’은 these days를 문장 끝에 둬요. into는 전치사라 뒤에 동명사 cooking이 와요."
+      }
      ]
     },
     {
@@ -340,7 +401,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "아침 루틴 1개를 'I usually ~ at ~'으로 말하기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I usually ~ at (time)"
      ],
      "shadow": {
       "id": "shadow-foundation-d3",
@@ -466,6 +527,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d3-1-a.mp3",
        "tip": "하루 일과는 시간 순서대로 'usually → then → after that'으로 이어 말하면 자연스러워요. 빠진 시간 표현도 꼭 넣어 보세요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d3-1",
+       "type": "blank",
+       "prompt": "‘지하철로 40분쯤 걸려요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "It ___ about forty minutes by subway.",
+       "options": [
+        "takes",
+        "take",
+        "taking",
+        "to take"
+       ],
+       "answer": "takes",
+       "explain": "It takes about ~. ‘(시간이) ~쯤 걸려요’는 It을 주어로 쓰는 고정 표현이에요. 주어 It(3인칭 단수)에 맞춰 동사에 -s를 붙여 takes. 동사원형 take나 taking·to take는 It 뒤에 단독 동사로 올 수 없어요."
+      },
+      {
+       "id": "qz-f-d3-2",
+       "type": "order",
+       "prompt": "‘보통 6시에 퇴근해요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I",
+        "usually",
+        "leave",
+        "the",
+        "office",
+        "at",
+        "six."
+       ],
+       "explain": "I usually ~ at (time). 빈도부사 usually는 주어(I)와 동사(leave) 사이에 넣어요. ‘6시에’는 at six를 문장 끝에 두고, ‘퇴근하다’는 leave the office."
+      }
      ]
     },
     {
@@ -476,7 +568,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "갖고 싶은 물건 1개를 'How much is ~?'로 물어보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — How much is/are ~?"
      ],
      "shadow": {
       "id": "shadow-foundation-d4",
@@ -602,6 +694,34 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d4-1-a.mp3",
        "tip": "값을 물을 땐 'How much are they?', 살 땐 'I'll take ~'. 'That's a bit expensive'를 부드럽게 덧붙이면 흥정하며 대화가 이어져요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d4-1",
+       "type": "blank",
+       "prompt": "‘이 딸기는 얼마예요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "How much ___ these strawberries?",
+       "options": [
+        "does",
+        "is",
+        "do",
+        "are"
+       ],
+       "answer": "are",
+       "explain": "How much is/are ~? 가격을 물을 때는 대상의 수에 맞춰 be동사를 골라요. these strawberries는 복수라서 are를 쓰고, 단수(How much is this T-shirt?)일 때만 is를 써요."
+      },
+      {
+       "id": "qz-f-d4-2",
+       "type": "order",
+       "prompt": "‘두 개로 할게요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'll",
+        "take",
+        "two,",
+        "please."
+       ],
+       "explain": "I'll take ~. ‘~로 할게요(살게요)’라는 뜻이에요. I'll(=I will) 뒤에는 동사원형 take가 오고, 정중하게 끝에 please를 붙여요."
+      }
      ]
     },
     {
@@ -612,7 +732,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "이번 주 약속 1개를 'Let's meet at ~'으로 잡아 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Are you free on ~?"
      ],
      "shadow": {
       "id": "shadow-foundation-d5",
@@ -738,6 +858,36 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d5-1-a.mp3",
        "tip": "'I'd love to.'로 기쁘게 수락한 뒤, 'How about + 시간?' 또는 'Let's meet at ~'으로 바로 구체적인 약속을 잡아요. 시각 앞 at을 잊지 마세요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d5-1",
+       "type": "blank",
+       "prompt": "‘우리 저녁 같이 할래요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Would you like to ___ us for dinner?",
+       "options": [
+        "joining",
+        "join",
+        "joined",
+        "joins"
+       ],
+       "answer": "join",
+       "explain": "Would you like to ~? ‘~할래요?’는 to 다음에 동사원형이 와요. joining(동명사)·joined(과거형)·joins(3인칭)가 아니라 join을 써야 해요."
+      },
+      {
+       "id": "qz-f-d5-2",
+       "type": "order",
+       "prompt": "‘금요일 저녁에 시간 있어요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Are",
+        "you",
+        "free",
+        "on",
+        "Friday",
+        "evening?"
+       ],
+       "explain": "Are you free on ~? ‘(~에) 시간 있어요?’. 요일 앞에는 전치사 on을 써요. ‘금요일 저녁’은 Friday evening."
+      }
      ]
     },
     {
@@ -748,7 +898,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "지난 주말 1개를 'I went to ~'로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I went to ~ / How was ~?"
      ],
      "shadow": {
       "id": "shadow-foundation-d6",
@@ -874,6 +1024,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d6-1-a.mp3",
        "tip": "과거 이야기는 'It was great.'로 시작해서 'went → watched → cooked'처럼 동사를 과거형으로 이어 붙여요. 'We also ~'로 하나 더 얹으면 두세 문장이 술술 나와요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d6-1",
+       "type": "blank",
+       "prompt": "‘일요일에 뭐 했어요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "What ___ you do on Sunday?",
+       "options": [
+        "were",
+        "do",
+        "did",
+        "was"
+       ],
+       "answer": "did",
+       "explain": "과거에 한 일을 묻는 표현은 What did you do ~? (의문사 + did + 주어 + 동사원형). did를 썼으니 동사 do는 원형 그대로 둬요. What do you do ~?라고 하면 ‘평소에(직업으로) 뭐 해요?’라는 뜻이 돼요."
+      },
+      {
+       "id": "qz-f-d6-2",
+       "type": "order",
+       "prompt": "‘맑았는데 좀 바람이 불었어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "It",
+        "was",
+        "sunny",
+        "but",
+        "a",
+        "little",
+        "windy."
+       ],
+       "explain": "It was ~ but ~ ‘~했는데 ~했어요’. 과거 날씨는 It was sunny, ‘좀 바람이 불었어요’는 a little windy. but 뒤에도 과거 시제 was가 이어져요(반복은 생략)."
+      }
      ]
     },
     {
@@ -884,7 +1065,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "올해 계획 1개를 'I'm planning to ~'로 말하기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'm planning to ~"
      ],
      "shadow": {
       "id": "shadow-foundation-d7",
@@ -1010,6 +1191,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-f-d7-1-a.mp3",
        "tip": "'I'm planning to ~'로 목표를 말하고 'so I'm thinking about ~'으로 이유와 방법을 붙이면, 한 문장이 아니라 세 문장짜리 답변이 돼요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-f-d7-1",
+       "type": "blank",
+       "prompt": "‘조부모님 댁에 갈 계획이에요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I'm ___ to visit my grandparents.",
+       "options": [
+        "planning",
+        "plan",
+        "plans",
+        "planned"
+       ],
+       "answer": "planning",
+       "explain": "I'm planning to ~ ‘~할 계획이에요’. be동사(am) 뒤에는 -ing 형태인 planning이 와요. plan은 I plan to ~로 쓸 때만 맞고, I'm plan은 틀려요."
+      },
+      {
+       "id": "qz-f-d7-2",
+       "type": "order",
+       "prompt": "‘제주에서 강습을 받을까 생각 중이에요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'm",
+        "thinking",
+        "about",
+        "taking",
+        "lessons",
+        "in",
+        "Jeju."
+       ],
+       "explain": "I'm thinking about ~ ‘~을 생각 중이에요’. about은 전치사라서 뒤에는 동명사(taking)가 와요. to take가 아니라 taking인 점이 핵심 포인트!"
+      }
      ]
     }
    ]
@@ -1030,7 +1242,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 6개 예문 소리 내어 읽기",
       "롤플레이 2개에 직접 영어로 답 써 보기",
-      "친구에게 'How have you been?'으로 안부 묻기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — How have you been?"
      ],
      "shadow": {
       "id": "shadow-daily",
@@ -1201,6 +1413,38 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d2-a.mp3",
        "tip": "주문은 'I'll have ~, please.' 또는 'Can I get ~?'가 정석이에요. 사이즈를 붙이면 'I'll have a large iced americano, please.'"
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d1-1",
+       "type": "blank",
+       "prompt": "‘어이, 오랜만이야. 그동안 어떻게 지냈어?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Hey, it's been a while. How ___ you been?",
+       "options": [
+        "do",
+        "has",
+        "are",
+        "have"
+       ],
+       "answer": "have",
+       "explain": "How have you been? ‘그동안 어떻게 지냈어요?’는 현재완료(Have + p.p.) 표현이에요. 주어 you에는 have를 쓰고(has는 he/she/it용), ‘그동안 쭉’의 의미라 be동사 are가 아니라 have been이에요."
+      },
+      {
+       "id": "qz-d-d1-2",
+       "type": "order",
+       "prompt": "‘계산 걱정 마. 내가 낼게.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Don't",
+        "worry",
+        "about",
+        "the",
+        "bill.",
+        "It's",
+        "on",
+        "me."
+       ],
+       "explain": "Don't worry about ~ ‘~ 걱정 마’. ‘계산서’는 the bill이에요. It's on me.는 ‘(이번 건) 내가 낼게’라는 고정 표현이에요."
+      }
      ]
     },
     {
@@ -1211,7 +1455,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "내가 좋아하는 카페 음료를 'I'll have ~'로 주문해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — 카페 주문·옵션 변경 표현"
      ],
      "shadow": {
       "id": "shadow-daily-d2",
@@ -1337,6 +1581,35 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d2-1-a.mp3",
        "tip": "주문은 'I'll have ~, please.'로 시작해 'Can I change it to ~?', 'less ice, please'처럼 옵션을 하나씩 덧붙이면 돼요. decaf는 '디카프'로 발음해요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d2-1",
+       "type": "blank",
+       "prompt": "‘오트 밀크로 바꿀 수 있나요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Can I change it ___ oat milk?",
+       "options": [
+        "for",
+        "to",
+        "with",
+        "in"
+       ],
+       "answer": "to",
+       "explain": "Can I change it to ~? ‘~로 바꿀 수 있어요?’. 바뀐 결과를 말하니 전치사 to를 써요. for는 ‘~을 위해’, with는 ‘~와 함께’라서 여기엔 맞지 않아요."
+      },
+      {
+       "id": "qz-d-d2-2",
+       "type": "order",
+       "prompt": "‘얼마나 걸려요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "How",
+        "long",
+        "will",
+        "it",
+        "take?"
+       ],
+       "explain": "How long will it take? ‘얼마나 걸려요?’. How long(얼마나 오래) + will + it + 동사원형 take 순서예요. ‘시간이 얼마나’는 How much time이 아니라 How long으로 물어요."
+      }
      ]
     },
     {
@@ -1347,7 +1620,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "식당 예약 1개를 'I'd like to make a reservation for ~'로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — 예약·주문 표현"
      ],
      "shadow": {
       "id": "shadow-daily-d3",
@@ -1473,6 +1746,34 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d3-1-a.mp3",
        "tip": "예약은 'I'd like to make a reservation for + 인원 + at + 시간 + on + 요일' 순서로 한 번에 말해요. 인원·시간·요일을 빠뜨리면 다시 물어보게 돼요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d3-1",
+       "type": "blank",
+       "prompt": "‘네 명 자리 예약하고 싶어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Hello, I'd like to ___ a reservation for four.",
+       "options": [
+        "get",
+        "do",
+        "make",
+        "take"
+       ],
+       "answer": "make",
+       "explain": "예약하다는 make a reservation(예약을 잡다)이라는 굳어진 조합을 써요. do·get·take a reservation은 어색한 표현이에요. I'd like to ~는 ‘~하고 싶어요’의 정중한 요청."
+      },
+      {
+       "id": "qz-d-d3-2",
+       "type": "order",
+       "prompt": "‘뭐가 맛있어요? (뭐 추천해 주세요?)’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "What",
+        "do",
+        "you",
+        "recommend?"
+       ],
+       "explain": "What do you recommend? ‘뭐 추천해 주세요?’. recommend가 ‘~을 추천하다’라는 타동사라서 묻는 대상 What이 문장 맨 앞에 와요. recommend 뒤에 다시 ‘~을’을 붙이지 않아요."
+      }
      ]
     },
     {
@@ -1483,7 +1784,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "오늘 날씨로 'What a ~ day, isn't it?' 감탄해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — What a ~ day, isn't it?"
      ],
      "shadow": {
       "id": "shadow-daily-d4",
@@ -1603,6 +1904,39 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d4-1-a.mp3",
        "tip": "스몰토크는 'It was great, thanks.' → 한 가지 구체적인 이야기 → 'How about you?' 세 박자면 충분해요. 상대 이야기까지 물어야 대화가 이어져요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d4-1",
+       "type": "blank",
+       "prompt": "‘정말 좋은 날이지요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "What a beautiful day, ___ it?",
+       "options": [
+        "isn't",
+        "is",
+        "doesn't",
+        "aren't"
+       ],
+       "answer": "isn't",
+       "explain": "감탄문 뒤에 붙는 부가의문문은 앞 문장과 반대(긍정→부정), 같은 be동사를 써요. What a beautiful day, isn't it? 앞이 긍정이니 isn't it이고, it은 day(단수)를 받아요."
+      },
+      {
+       "id": "qz-d-d4-2",
+       "type": "order",
+       "prompt": "‘그나저나 회의 아직 3시예요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "By",
+        "the",
+        "way,",
+        "is",
+        "the",
+        "meeting",
+        "still",
+        "at",
+        "three?"
+       ],
+       "explain": "By the way, ~ ‘그나저나 ~’는 화제를 바꿀 때 문장 맨 앞에 두고 쉼표를 찍어요. ‘아직 3시예요?’는 is the meeting still at three? 순서."
+      }
      ]
     },
     {
@@ -1613,7 +1947,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "좋아하는 장소 1곳을 'Honestly, ~'로 평가해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Honestly, ~ / I'm in the mood for ~"
      ],
      "shadow": {
       "id": "shadow-daily-d5",
@@ -1739,6 +2073,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d5-1-a.mp3",
        "tip": "의견을 말할 땐 'Honestly, ...'로 시작하고, 'too + 형용사'로 이유를 붙여요. 마지막에 'What about you?'로 상대 의견을 물으면 대화가 이어져요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d5-1",
+       "type": "blank",
+       "prompt": "‘솔직히 별로 좋지 않았어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Honestly, I didn't like it very ___.",
+       "options": [
+        "more",
+        "many",
+        "lot",
+        "much"
+       ],
+       "answer": "much",
+       "explain": "I didn't like it very much. ‘별로 좋지 않았어요’. not과 very much가 만나 ‘별로’를 만들고, 긍정문에서는 ‘매우’가 돼요. many는 셀 수 있는 명사 앞에, lot은 a lot of 형태로 써요."
+      },
+      {
+       "id": "qz-d-d5-2",
+       "type": "order",
+       "prompt": "‘달콤한 게 땡겨요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'm",
+        "in",
+        "the",
+        "mood",
+        "for",
+        "something",
+        "sweet."
+       ],
+       "explain": "I'm in the mood for ~ ‘~가 땡겨요’. for 뒤에는 원하는 것을 붙여요. something을 꾸미는 형용사 sweet은 something 뒤에 와요(something sweet)."
+      }
      ]
     },
     {
@@ -1749,7 +2114,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "옷가게에서 'Can I try on ~?'으로 입어 보기 요청하기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Can I try on ~?"
      ],
      "shadow": {
       "id": "shadow-daily-d6",
@@ -1875,6 +2240,36 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d6-1-a.mp3",
        "tip": "교환은 'exchange it for + 새 물건'. 'It's too small'처럼 이유를 한마디 붙이면 바로 처리돼요. 영수증이 있으면 'Here's my receipt.'도 준비하세요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d6-1",
+       "type": "blank",
+       "prompt": "‘이거 더 큰 사이즈로 있나요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Do you have this ___ a bigger size?",
+       "options": [
+        "on",
+        "in",
+        "at",
+        "of"
+       ],
+       "answer": "in",
+       "explain": "Do you have this in ~? ‘이거 ~로 있나요?’. 색·사이즈·재질을 말할 때는 전치사 in을 써요(in a bigger size, in black). on·at·of는 이 표현에 어울리지 않아요."
+      },
+      {
+       "id": "qz-d-d6-2",
+       "type": "order",
+       "prompt": "‘이 재킷 입어 봐도 돼요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Can",
+        "I",
+        "try",
+        "on",
+        "this",
+        "jacket?"
+       ],
+       "explain": "Can I try on ~? ‘~ 입어/써 봐도 돼요?’. try on은 ‘입어 보다’라는 구동사로 붙여 쓰고, Can I 뒤에는 동사원형이 와요."
+      }
      ]
     },
     {
@@ -1885,7 +2280,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "약속을 미루며 'How about ~ instead?'로 대안 제시해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — How about ~ instead?"
      ],
      "shadow": {
       "id": "shadow-daily-d7",
@@ -2005,6 +2400,35 @@ window.APP_DATA = {
        "aAudio": "audio/rp-d-d7-1-a.mp3",
        "tip": "취소할 땐 '미안함 → 이유 한 줄 → 대안 → 보상 한마디' 순서로. 'Something came up.'은 '일이 생겼어'라는 가장 흔한 이유예요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-d-d7-1",
+       "type": "blank",
+       "prompt": "‘정말 미안한데 오늘 못 가겠어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I'm so sorry, but I can't ___ it today.",
+       "options": [
+        "take",
+        "do",
+        "make",
+        "get"
+       ],
+       "answer": "make",
+       "explain": "can't make it은 ‘(약속에) 못 가겠어요’라는 고정 표현이에요. do·take·get it은 이 뜻으로 쓰지 않아요. ‘오늘’은 문장 끝에 today."
+      },
+      {
+       "id": "qz-d-d7-2",
+       "type": "order",
+       "prompt": "‘대신 이번 토요일 어때요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "How",
+        "about",
+        "this",
+        "Saturday",
+        "instead?"
+       ],
+       "explain": "How about ~? ‘~ 어때요?’에 instead(대신)를 끝에 붙여 ‘대신 이번 토요일 어때요?’가 돼요. How about 뒤에는 명사나 동명사가 와요."
+      }
      ]
     }
    ]
@@ -2025,7 +2449,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 6개 예문 소리 내어 읽기",
       "롤플레이 2개에 직접 영어로 답 써 보기",
-      "숙소·식당·길에서 쓸 문장 3개 골라 입으로 말하기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — 호텔 체크인·길 묻기 표현"
      ],
      "shadow": {
       "id": "shadow-travel",
@@ -2196,6 +2620,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t2-a.mp3",
        "tip": "칭찬 한마디('It's delicious.') 뒤에 계산 부탁을 붙이면 자연스러워요. check(미국) = bill(영국)."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d1-1",
+       "type": "blank",
+       "prompt": "‘김이라는 이름으로 예약했어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Hi, I have a reservation ___ the name Kim.",
+       "options": [
+        "under",
+        "on",
+        "in",
+        "at"
+       ],
+       "answer": "under",
+       "explain": "I have a reservation under ~ ‘~ 이름으로 예약했어요’. 예약자 이름을 댈 때는 전치사 under를 써요. on·in·at은 이름·예약 표현에 맞지 않아요."
+      },
+      {
+       "id": "qz-t-d1-2",
+       "type": "order",
+       "prompt": "‘현지에서 괜찮은 식당 좀 추천해 주시겠어요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Could",
+        "you",
+        "recommend",
+        "a",
+        "good",
+        "local",
+        "restaurant?"
+       ],
+       "explain": "Could you recommend a good ~? ‘괜찮은 ~ 추천해 주시겠어요?’. Could you 뒤에는 동사원형 recommend, good·local은 명사 restaurant 앞에 차례로 붙여요."
+      }
      ]
     },
     {
@@ -2206,7 +2661,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "체크인에서 'I'd like a window seat, please.'로 좌석 요청해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'd like a window seat"
      ],
      "shadow": {
       "id": "shadow-travel-d2",
@@ -2332,6 +2787,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d2-1-a.mp3",
        "tip": "보안 질문에는 'Yes, I packed it myself.'로 짧게 답하고, 곧바로 'How much is ~?'로 요금을, 'Can I ~?'로 해결책을 물어요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d2-1",
+       "type": "blank",
+       "prompt": "‘창가 좌석으로 부탁해요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I'd like a window ___, please.",
+       "options": [
+        "place",
+        "room",
+        "spot",
+        "seat"
+       ],
+       "answer": "seat",
+       "explain": "공항·기차 좌석은 seat(창가 좌석 window seat, 통로 좌석 aisle seat). room은 ‘방’, spot은 ‘자리/장소’, place는 ‘장소’라서 좌석 종류를 말할 때는 seat가 맞아요."
+      },
+      {
+       "id": "qz-t-d2-2",
+       "type": "order",
+       "prompt": "‘보안검색은 얼마나 걸려요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "How",
+        "long",
+        "does",
+        "the",
+        "security",
+        "check",
+        "take?"
+       ],
+       "explain": "How long does ~ take? ‘~는 얼마나 걸려요?’. 주어 the security check가 3인칭 단수라서 does를 쓰고, 뒤의 동사 take는 원형 그대로 둬요(does took/takes 아님!)."
+      }
      ]
     },
     {
@@ -2342,7 +2828,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "입국 심사 답변을 'I'm here on vacation.'으로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — 입국 심사 답변 표현"
      ],
      "shadow": {
       "id": "shadow-travel-d3",
@@ -2468,6 +2954,34 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d3-1-a.mp3",
        "tip": "'What's the best way to get to ~?'로 길을 묻고 'Should I take A or B?'로 선택지를 비교하면 바로 원하는 답을 얻어요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d3-1",
+       "type": "blank",
+       "prompt": "‘방문 목적이 무엇인가요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "What's the purpose ___ your visit?",
+       "options": [
+        "for",
+        "of",
+        "to",
+        "in"
+       ],
+       "answer": "of",
+       "explain": "What's the purpose of your visit? ‘방문 목적이 무엇인가요?’. purpose와 대상 명사(visit)를 이어 줄 때는 of를 써요. for·to·in은 이 고정 표현에 맞지 않아요."
+      },
+      {
+       "id": "qz-t-d3-2",
+       "type": "order",
+       "prompt": "‘휴가로 왔어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'm",
+        "here",
+        "on",
+        "vacation."
+       ],
+       "explain": "I'm here on vacation. ‘휴가로 왔어요’(입국 심사 답변). ‘휴가/출장 중’은 on vacation / on business처럼 on 뒤에 관사 없이 활동명을 붙여요."
+      }
      ]
     },
     {
@@ -2478,7 +2992,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "못 먹는 재료 1개를 'I'm allergic to ~'로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'm allergic to ~ / without ~"
      ],
      "shadow": {
       "id": "shadow-travel-d4",
@@ -2604,6 +3118,36 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d4-1-a.mp3",
        "tip": "못 먹는 재료가 있으면 'I don't eat ~, so something without ~ would be great.'로 먼저 말해 두세요. 'so'로 이유를 이으면 훨씬 자연스러워요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d4-1",
+       "type": "blank",
+       "prompt": "‘새우 알레르기가 있어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I'm allergic ___ shrimp.",
+       "options": [
+        "for",
+        "of",
+        "to",
+        "with"
+       ],
+       "answer": "to",
+       "explain": "be allergic to ~ ‘~에 알레르기가 있어요’. allergic 뒤에는 항상 전치사 to를 고정으로 붙여요."
+      },
+      {
+       "id": "qz-t-d4-2",
+       "type": "order",
+       "prompt": "‘새우 빼고 만들어 드릴게요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "We",
+        "can",
+        "make",
+        "it",
+        "without",
+        "shrimp."
+       ],
+       "explain": "We can make it without ~ ‘~ 빼고 만들 수 있어요’. without(~ 없이)은 전치사라서 뒤에 명사 shrimp가 그대로 와요. can 뒤에는 동사원형 make."
+      }
      ]
     },
     {
@@ -2614,7 +3158,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "관광지에서 'Is there a discount for ~?'로 할인 문의해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Is there a discount for ~?"
      ],
      "shadow": {
       "id": "shadow-travel-d5",
@@ -2740,6 +3284,37 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d5-1-a.mp3",
        "tip": "변경 요청은 'I booked ~, but I'd like to change it to ~.'로. 마지막에 'Is there a spot available?'로 가능 여부를 묻는 게 포인트예요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d5-1",
+       "type": "blank",
+       "prompt": "‘학생 할인도 있나요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Is there a discount ___ students?",
+       "options": [
+        "for",
+        "to",
+        "of",
+        "on"
+       ],
+       "answer": "for",
+       "explain": "Is there a discount for ~? ‘~ 할인 있나요?’. 할인을 받는 대상(사람)에는 for를 써요(for students, for kids)."
+      },
+      {
+       "id": "qz-t-d5-2",
+       "type": "order",
+       "prompt": "‘자리를 예약해야 하나요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Do",
+        "we",
+        "need",
+        "to",
+        "book",
+        "a",
+        "spot?"
+       ],
+       "explain": "Do we need to book ~? ‘~ 예약해야 하나요?’. need to 뒤에는 동사원형 book(예약하다)이 와요. ‘자리’는 spot이에요."
+      }
      ]
     },
     {
@@ -2750,7 +3325,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "아픈 곳 1개를 'I have a ~'로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — I'm looking for ~"
      ],
      "shadow": {
       "id": "shadow-travel-d6",
@@ -2876,6 +3451,35 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d6-1-a.mp3",
        "tip": "증상은 'I have a + 증상'으로 말해요. headache(두통), sore throat(목 통증), fever(열). 'Do you have something for that?' 한마디로 약을 물어요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d6-1",
+       "type": "blank",
+       "prompt": "‘실례합니다, 길을 잃은 것 같아요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Excuse me, I think I ___ lost.",
+       "options": [
+        "do",
+        "is",
+        "are",
+        "am"
+       ],
+       "answer": "am",
+       "explain": "I think I'm lost. 주어가 I라서 be동사 am(I am = I'm)을 써요. is는 he/she/it, are는 you/we/they용이에요. lost는 ‘길을 잃은’ 상태를 나타내는 형용사예요."
+      },
+      {
+       "id": "qz-t-d6-2",
+       "type": "order",
+       "prompt": "‘약국을 찾고 있어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "I'm",
+        "looking",
+        "for",
+        "a",
+        "pharmacy."
+       ],
+       "explain": "I'm looking for ~ ‘~를 찾고 있어요’. 찾는 중이니 현재진행형(be + -ing) looking을 쓰고, 찾는 대상 앞에는 for를 붙여요."
+      }
      ]
     },
     {
@@ -2886,7 +3490,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 직접 영어로 답 써 보기",
-      "호텔 체크아웃을 'Could you hold my bags?'로 요청해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Could you hold my bags?"
      ],
      "shadow": {
       "id": "shadow-travel-d7",
@@ -3012,6 +3616,38 @@ window.APP_DATA = {
        "aAudio": "audio/rp-t-d7-1-a.mp3",
        "tip": "체크아웃은 'I'm checking out now.' → 부탁 'Could you ~?' → 핵심 정보 'My flight is at ~.' 순서로 말하면 훌륭해요. 'Could you call a taxi for me?'를 통째로 외워 두세요."
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-t-d7-1",
+       "type": "blank",
+       "prompt": "‘오후까지 짐 좀 맡아 주시겠어요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Could you ___ my bags until this afternoon?",
+       "options": [
+        "make",
+        "hold",
+        "do",
+        "give"
+       ],
+       "answer": "hold",
+       "explain": "Could you hold my bags? ‘짐 좀 맡아 주시겠어요?’. 호텔에서 짐을 잠깐 맡아 달라고 할 때는 hold(~를 맡아 두다)를 써요. make·do·give는 ‘짐을 맡다’라는 뜻이 안 돼요."
+      },
+      {
+       "id": "qz-t-d7-2",
+       "type": "order",
+       "prompt": "‘공항으로 몇 시쯤 출발해야 해요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "How",
+        "early",
+        "should",
+        "I",
+        "leave",
+        "for",
+        "the",
+        "airport?"
+       ],
+       "explain": "How early should I leave for ~? ‘~로 몇 시쯤 출발해야 해요?’. How early(얼마나 일찍) + should I + 동사원형 leave, ‘~로 (출발)’은 leave for."
+      }
      ]
     }
    ]
@@ -3032,7 +3668,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 6개 예문 소리 내어 읽기",
       "롤플레이 2개에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "CET ↔ KST 시간 변환을 말로 직접 계산해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — CET·KST 일정 조율 표현"
      ],
      "shadow": {
       "id": "shadow-business",
@@ -3225,6 +3861,38 @@ window.APP_DATA = {
         "대안 제시 — 'If the budget slips, we can launch the core features first.'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d1-1",
+       "type": "blank",
+       "prompt": "‘확인차 말씀드리면, CET가 KST보다 8시간 느린 거 맞죠?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Just to ___, CET is eight hours behind KST, right?",
+       "options": [
+        "agree",
+        "decide",
+        "confirm",
+        "finish"
+       ],
+       "answer": "confirm",
+       "explain": "Just to confirm, ~ ‘확인차 말씀드리면, ~’. 상대와 알고 있는 내용을 한 번 더 확인할 때 쓰는 정중한 도입부예요. decide(결정하다)·agree(동의하다)·finish(끝내다)는 이 상황에 맞지 않아요."
+      },
+      {
+       "id": "qz-b-d1-2",
+       "type": "order",
+       "prompt": "‘한국 시간 오후 3시로 미룰 수 있을까요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Could",
+        "we",
+        "push",
+        "it",
+        "to",
+        "three",
+        "p.m.",
+        "KST?"
+       ],
+       "explain": "Could we push it to ~? ‘~로 미룰 수 있을까요?’. push(~를 미루다) + it + to(시간). Could we 뒤에는 동사원형 push가 와요. 오후 3시 = three p.m."
+      }
      ]
     },
     {
@@ -3235,7 +3903,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "CET 시각 1개를 KST로 바꿔 말해 보기 (CET + 8시간)"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — My team can own ~ by ~"
      ],
      "shadow": {
       "id": "shadow-business-d2",
@@ -3366,6 +4034,38 @@ window.APP_DATA = {
         "대안 제시 — 'If the design slips, we'll use the old template as a backup.'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d2-1",
+       "type": "blank",
+       "prompt": "‘CET는 KST보다 8시간 느려요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "CET is eight hours ___ KST.",
+       "options": [
+        "behind",
+        "after",
+        "before",
+        "back"
+       ],
+       "answer": "behind",
+       "explain": "CET is eight hours behind KST. ‘CET가 KST보다 8시간 느려요(뒤처져요)’. 시간이 더 느리다는 뜻은 전치사 behind로 말해요. back은 부사라서 hours 뒤에 바로 오지 못해요."
+      },
+      {
+       "id": "qz-b-d2-2",
+       "type": "order",
+       "prompt": "‘우리 팀이 디자인을 금요일까지 맡을 수 있어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "My",
+        "team",
+        "can",
+        "own",
+        "the",
+        "design",
+        "by",
+        "Friday."
+       ],
+       "explain": "My team can own ~ by ~. ‘우리 팀이 ~을 ~까지 맡을 수 있어요’. 여기서 own은 ‘책임지고 맡다’, ‘~까지(늦어도 그때)’는 by(~까지)를 써요. can 뒤에는 동사원형 own."
+      }
      ]
     },
     {
@@ -3376,7 +4076,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "진행률 1개를 'We're about ~ percent done.'으로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — We're on track for ~"
      ],
      "shadow": {
       "id": "shadow-business-d3",
@@ -3507,6 +4207,35 @@ window.APP_DATA = {
         "대안 제시 — 'If that's too late for QA, we could move the QA window to Friday 9 a.m. CET (5 p.m. KST).'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d3-1",
+       "type": "blank",
+       "prompt": "‘약 80% 끝났어요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "We're about eighty percent ___.",
+       "options": [
+        "doing",
+        "do",
+        "did",
+        "done"
+       ],
+       "answer": "done",
+       "explain": "We're about ~ percent done. ‘약 ~% 끝났어요’. be동사(are) 뒤에 ‘완료된’이라는 뜻의 done이 와요. do·did·doing은 이 완료율 표현에 맞지 않아요."
+      },
+      {
+       "id": "qz-b-d3-2",
+       "type": "order",
+       "prompt": "‘금요일 일정대로 가고 있어요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "We're",
+        "on",
+        "track",
+        "for",
+        "Friday."
+       ],
+       "explain": "be on track for ~ ‘~ 일정대로 가고 있어요’. ‘궤도 위에 있다’에서 온 고정 표현이라 on track을 붙여 써요. for 뒤에는 목표(일정·날짜)가 와요."
+      }
      ]
     },
     {
@@ -3517,7 +4246,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "지연 1개를 'We're ~ days behind'로 이유와 함께 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — If we do nothing, ~"
      ],
      "shadow": {
       "id": "shadow-business-d4",
@@ -3648,6 +4377,40 @@ window.APP_DATA = {
         "대안 제시 — 'If we can't fix it, we'll use last month's data for the demo and swap in the new data later.'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d4-1",
+       "type": "blank",
+       "prompt": "‘공급사 쪽 리스크를 알려 드려야 해요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I need to ___ a risk on the vendor side.",
+       "options": [
+        "make",
+        "flag",
+        "take",
+        "give"
+       ],
+       "answer": "flag",
+       "explain": "I need to flag a risk on ~ ‘~의 리스크를 알려 드려야 해요’. flag는 ‘(주목할 문제를) 표시해 알리다’라는 뜻으로 리스크·이슈를 말할 때 자주 써요. make·take·give a risk는 어색한 조합이에요."
+      },
+      {
+       "id": "qz-b-d4-2",
+       "type": "order",
+       "prompt": "‘아무것도 안 하면 출시가 3일 밀려요.’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "If",
+        "we",
+        "do",
+        "nothing,",
+        "the",
+        "launch",
+        "moves",
+        "by",
+        "three",
+        "days."
+       ],
+       "explain": "If we do nothing, ~ ‘아무것도 안 하면 ~’. if 조건 뒤에 결과(the launch moves by three days)가 와요. ‘~만큼(차이)’ 밀린다는 by three days."
+      }
      ]
     },
     {
@@ -3658,7 +4421,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "예산 차이 1개를 'It's ~ percent over our budget.'으로 말해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — It's ~ percent over our budget"
      ],
      "shadow": {
       "id": "shadow-business-d5",
@@ -3789,6 +4552,38 @@ window.APP_DATA = {
         "대안 제시 — 'If the budget isn't approved, we'll keep the training as an optional add-on next quarter.'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d5-1",
+       "type": "blank",
+       "prompt": "‘예산보다 20% 많아요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "It's twenty percent ___ our budget.",
+       "options": [
+        "under",
+        "on",
+        "over",
+        "with"
+       ],
+       "answer": "over",
+       "explain": "It's ~ percent over our budget. ‘예산보다 ~% 많아요’. 기준을 넘었다는 뜻이니 over를 써요(under를 쓰면 ‘아래’가 돼 반대 뜻!). on·with는 금액 초과 표현에 맞지 않아요."
+      },
+      {
+       "id": "qz-b-d5-2",
+       "type": "order",
+       "prompt": "‘가격을 낮춰 달라고 할 수 있을까요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Could",
+        "we",
+        "ask",
+        "them",
+        "to",
+        "lower",
+        "the",
+        "price?"
+       ],
+       "explain": "Could we ask them to ~? ‘~해 달라고 할 수 있을까요?’. ask someone to + 동사원형 구조라서 ask them to lower. ‘가격을 낮추다’는 lower the price."
+      }
      ]
     },
     {
@@ -3799,7 +4594,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "제안 통화에서 'Would ~ be enough?'로 미팅 시간 제안해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Would ~ be enough?"
      ],
      "shadow": {
       "id": "shadow-business-d6",
@@ -3930,6 +4725,38 @@ window.APP_DATA = {
         "대안 제시 — 'If Tuesday doesn't work, I can offer two other slots this week.'"
        ]
       }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d6-1",
+       "type": "blank",
+       "prompt": "‘15분이면 충분할까요?’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "Would fifteen minutes ___ enough?",
+       "options": [
+        "be",
+        "is",
+        "are",
+        "been"
+       ],
+       "answer": "be",
+       "explain": "Would ~ be enough? ‘~이면 충분할까요?’. 조동사 Would 뒤에는 항상 동사원형이 와서 be를 써요. is·are는 조동사 뒤에 바로 못 오고, been은 과거분사예요."
+      },
+      {
+       "id": "qz-b-d6-2",
+       "type": "order",
+       "prompt": "‘미팅 후에 언제 팔로업할까요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "When",
+        "should",
+        "I",
+        "follow",
+        "up",
+        "after",
+        "the",
+        "meeting?"
+       ],
+       "explain": "When should I follow up? ‘언제 팔로업하면 좋을까요?’. follow up은 ‘후속 연락하다’라는 구동사로 붙여 써요. should I + 동사원형 순서예요."
+      }
      ]
     },
     {
@@ -3940,7 +4767,7 @@ window.APP_DATA = {
       "쉐도잉 트랙을 1.0x로 3번 듣고, 0.85x로 따라 말하기",
       "핵심 청크 4개 예문 소리 내어 읽기",
       "롤플레이에 '결론 → 액션 → 대안' 3단 공식으로 답 써 보기",
-      "다음 단계 1개를 'Who sends ~, and by when?'으로 확인해 보기"
+      "오늘의 패턴 퀴즈 2문제 모두 맞히기 — Who sends ~, and by when?"
      ],
      "shadow": {
       "id": "shadow-business-d7",
@@ -4070,6 +4897,37 @@ window.APP_DATA = {
         "다음 액션·마감 — 'I'll send the contract draft by Tuesday 11 a.m. CET (7 p.m. KST).'",
         "대안 제시 — 'If that time doesn't work, we'll send a recording and a written recap within the hour.'"
        ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "qz-b-d7-1",
+       "type": "blank",
+       "prompt": "‘한 시간 안에 초대를 보낼게요.’ — 빈칸에 알맞은 말을 고르세요.",
+       "sentence": "I'll send the invite ___ the hour.",
+       "options": [
+        "at",
+        "in",
+        "during",
+        "within"
+       ],
+       "answer": "within",
+       "explain": "I'll send the invite within the hour. ‘한 시간 안에 초대를 보낼게요’. within은 ‘~ 이내에(그 시간이 끝나기 전에)’라는 뜻이에요. in an hour(1시간 후에)와 구분하세요."
+      },
+      {
+       "id": "qz-b-d7-2",
+       "type": "order",
+       "prompt": "‘계약서는 누가 언제까지 보내나요?’가 되도록 단어를 순서대로 누르세요.",
+       "words": [
+        "Who",
+        "sends",
+        "the",
+        "contract,",
+        "and",
+        "by",
+        "when?"
+       ],
+       "explain": "Who sends ~, and by when? ‘누가 ~을 언제까지 보내나요?’. 주어 Who가 3인칭 단수라서 sends(-s)를 쓰고, ‘언제까지’는 by when을 문장 끝에 둬요."
       }
      ]
     }
